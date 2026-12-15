@@ -53,12 +53,12 @@ export function SiteLinks({ initial }: { initial: Record<string, string> }) {
           type="button"
           onClick={save}
           disabled={saving}
-          className="rounded-full bg-white px-4 py-2 font-mono text-[11px] font-semibold text-[#060606] transition-colors duration-150 hover:bg-[#d8d8d6] disabled:opacity-60"
+          className="rounded-[var(--r-btn)] bg-accent px-4 py-2 font-mono text-[11px] font-semibold text-accent-ink transition-colors duration-150 hover:brightness-110 disabled:opacity-60"
         >
           {saving ? "saving…" : "save links"}
         </button>
       </div>
-      <div className="grid gap-x-8 gap-y-4 px-5 py-5 sm:grid-cols-2">
+      <div className="[display:grid] gap-x-8 gap-y-4 px-5 py-5 sm:grid-cols-2">
         {KNOWN_LINKS.map((l) => (
           <label key={l.key} className="block">
             <span className="font-mono text-[10px] tracking-[0.1em] text-dim">{l.label}</span>

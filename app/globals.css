@@ -1,106 +1,67 @@
-@import "tailwindcss";
+/*
+  the app pages (signup, profile, chat, admin) — Tailwind on top of the taste kit.
+  The kit's system.css sits in the "kit" layer (components/site/kit-head.tsx imports it there), under
+  Tailwind's theme and utilities. There is no Tailwind preflight: the kit's own reset does that job, so
+  the nav, footer, buttons and forms look exactly as on the public site.
+*/
+@layer kit, theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
-/* ── ramya ai · monochrome system — deep forest black & white ───────────── */
+/* files written in the kit's markup: their span-N / start-N are the kit's column classes, not Tailwind's
+   inset utilities, so Tailwind does not read them */
+@source not "../components/site";
+@source not "./(app)/signup";
+@source not "./(app)/profile";
+@source not "./(app)/chat/page.tsx";
+@source not "./(app)/admin/login";
+@source not "./global-not-found.tsx";
+@source not "../public";
 
-:root {
-  --bg: #060606; /* deep forest black */
-  --surface: #0b0b0c;
-  --elevated: #111112;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.24);
-  --ink: #f4f4f3;
-  --muted: #8f8f90;
-  --dim: #575758;
+/* what Tailwind's preflight used to clear on controls: inside the kit layer, so .btn and .field still win */
+@layer kit {
+  button, input, select, textarea { margin: 0; padding: 0; border: 0 solid; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  table { border-collapse: collapse; }
+  [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
 }
 
+/* the old class names, on the kit's palette (set in the head) */
 @theme inline {
   --color-base: var(--bg);
   --color-surface: var(--surface);
-  --color-elevated: var(--elevated);
+  --color-elevated: color-mix(in oklab, var(--ink) 5%, var(--surface));
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-dim: var(--dim);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
-  --font-display: var(--font-space-grotesk), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --color-dim: color-mix(in oklab, var(--muted) 72%, var(--bg));
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
 }
 
-html {
-  scroll-behavior: smooth;
+@utility font-display {
+  font-family: var(--font-display);
 }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-::selection {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #232324;
-  border-radius: 0;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3b;
-}
-
-/* ── signature utilities ────────────────────────────────────────────────── */
-
-/* frosted black for the fixed nav */
+/* frosted ground for a sticky console header */
 .glass {
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(16px) saturate(1.2);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
 
-/* hollow display type — the monochrome statement piece */
-.outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(244, 244, 243, 0.85);
-}
-
-@media (max-width: 640px) {
-  .outline-text {
-    -webkit-text-stroke-width: 1px;
-  }
-}
-
-/* slow monochrome ticker */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee 42s linear infinite;
-  will-change: transform;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
+/* a small mono label above a heading */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
 /* underline that draws in on hover */
-.link-draw {
-  position: relative;
-}
+.link-draw { position: relative; }
 .link-draw::after {
   content: "";
   position: absolute;
@@ -113,119 +74,17 @@ body {
   transform-origin: right;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.link-draw:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
+.link-draw:hover::after { transform: scaleX(1); transform-origin: left; }
 
-/* active page indicator — persistent underline + soft glow on nav links */
-.nav-active {
-  position: relative;
-  color: var(--ink);
-  text-shadow: 0 0 14px rgba(244, 244, 243, 0.5);
-}
-.nav-active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 1px;
-  width: 100%;
-  background: currentColor;
-  transform: scaleX(1);
-  transform-origin: left;
-}
+/* a linked row lifts 2px on hover */
+.card-lift { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, color 0.2s; }
+.card-lift:hover { transform: translateY(-2px); border-color: var(--line-strong); }
 
-/* ── kimi-grade motion layer ─────────────────────────────────────────────── */
-
-/* card hover micro-interaction — lift + border brighten */
-.card-lift {
-  transition:
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.card-lift:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-strong);
-}
-
-/* soft radial glow — depth without breaking the monochrome system */
-@keyframes glow-drift {
-  from {
-    transform: translate3d(-4%, -2%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(4%, 3%, 0) scale(1.08);
-  }
-}
-.glow {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(closest-side, rgba(244, 244, 243, 0.07), transparent 70%);
-  animation: glow-drift 16s ease-in-out infinite alternate;
-  will-change: transform;
-  pointer-events: none;
-}
+/* quiet pulse while a panel loads */
+@keyframes skeleton-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.8; } }
+.skeleton { background: var(--surface); border: 1px solid var(--line); animation: skeleton-pulse 2.4s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .glow {
-    animation: none;
-  }
-  .card-lift,
-  .card-lift:hover {
-    transform: none;
-  }
-}
-
-/* ── consistency tokens & utilities ──────────────────────────────────────── */
-
-/* section eyebrow — one definition instead of copy-pasted class strings */
-.eyebrow {
-  @apply font-mono text-[11px] tracking-[0.2em] text-dim;
-}
-
-/* cursor-following ambient card glow (designguide §6.2) */
-.cursor-glow {
-  position: relative;
-  overflow: hidden;
-}
-.cursor-glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(244, 244, 243, 0.07),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-}
-.cursor-glow:hover::before {
-  opacity: 1;
-}
-
-/* ── skeleton — quiet pulse for lazy below-fold widgets only ─────────────── */
-
-@keyframes skeleton-pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-.skeleton {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  animation: skeleton-pulse 2.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skeleton {
-    animation: none;
-  }
+  .skeleton { animation: none; }
+  .card-lift, .card-lift:hover { transform: none; }
 }

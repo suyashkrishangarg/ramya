@@ -23,54 +23,52 @@ export function LoginForm() {
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        setError(data.error ?? "invalid credentials.");
+        setError(data.error ?? "That email and password do not match.");
         setLoading(false);
         return;
       }
       router.replace("/admin");
       router.refresh();
     } catch {
-      setError("network error — please try again.");
+      setError("The network dropped. Try again.");
       setLoading(false);
     }
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 w-full">
-      <label className="block">
-        <span className="font-mono text-[10px] tracking-[0.1em] text-dim">email</span>
+    <form onSubmit={submit} className="form admin-login__form">
+      <div className="field field--full">
+        <label htmlFor="admin-email">Email</label>
         <input
+          id="admin-email"
           type="email"
           required
           autoComplete="username"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="admin@ramyaai.tech"
-          className="mt-2 w-full border border-line bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors duration-150 placeholder:text-dim focus:border-line-strong"
         />
-      </label>
-      <label className="mt-4 block">
-        <span className="font-mono text-[10px] tracking-[0.1em] text-dim">password</span>
+      </div>
+      <div className="field field--full">
+        <label htmlFor="admin-password">Password</label>
         <input
+          id="admin-password"
           type="password"
           required
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="••••••••••••"
-          className="mt-2 w-full border border-line bg-elevated px-4 py-3 text-sm text-ink outline-none transition-colors duration-150 placeholder:text-dim focus:border-line-strong"
+          aria-invalid={error ? true : undefined}
+          aria-describedby="admin-error"
         />
-      </label>
-
-      {error && <p className="mt-4 text-xs text-muted">{error}</p>}
-
-      <button
-        type="submit"
-        disabled={loading}
-        className="mt-6 w-full bg-white py-3 text-sm font-semibold text-[#060606] transition-colors duration-150 hover:bg-[#d8d8d6] disabled:opacity-60"
-      >
-        {loading ? "verifying…" : "sign in ➔"}
-      </button>
+        <p className="field__error" id="admin-error" hidden={!error}>
+          {error ?? ""}
+        </p>
+      </div>
+      <div className="btn-row">
+        <button type="submit" className="btn btn--primary" disabled={loading}>
+          {loading ? "Checking…" : "Sign in"}
+        </button>
+      </div>
     </form>
   );
 }

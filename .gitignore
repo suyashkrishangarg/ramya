@@ -67,3 +67,6 @@ server-dev*.log
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# taste skill working files (checker state, shots, chrome profiles)
+.taste-skill/

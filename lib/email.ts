@@ -53,7 +53,7 @@ export async function sendWaitlistWelcome({
       <p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.2em;color:#6b6b68;">ramya ai · waitlist</p>
       <h1 style="margin:20px 0 0;font-size:32px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:#fafafa;">thanks for showing<br/>interest in ramya.</h1>
       <p style="margin:20px 0 0;font-size:15px;line-height:1.65;color:#c9c9c7;">
-        ${greeting} you&apos;re officially on the waitlist for <strong style="color:#fafafa;">aura desktop</strong> — the universal hybrid agent platform. routine tasks run free on your hardware, deep reasoning escalates to optimized cloud models.
+        ${greeting} you&apos;re officially on the waitlist for <strong style="color:#fafafa;">ramharness</strong> — the universal hybrid agent platform. routine tasks run free on your hardware, deep reasoning escalates to optimized cloud models.
       </p>
       ${positionHtml}
       <p style="margin:0 0 8px;font-size:15px;line-height:1.65;color:#c9c9c7;">
@@ -69,7 +69,7 @@ export async function sendWaitlistWelcome({
   const text = [
     greeting,
     "",
-    "thanks for showing interest in ramya. you're officially on the waitlist for aura desktop — the universal hybrid agent platform.",
+    "thanks for showing interest in ramya. you're officially on the waitlist for ramharness — the universal hybrid agent platform.",
     position ? `\nyour position: #${String(position).padStart(5, "0")}` : "",
     "",
     "your spot is locked, and one signup covers ramya flow early access too. we'll email you the moment your beta invite is ready — no spam, ever.",

@@ -1,0 +1,103 @@
+/* ramya ai: page CSS on top of the taste kit (public/assets). Only what sits inside a visual,
+   the app-frame recipe, one --p-h per card group and the statement moment's type. */
+
+/* the client's own mark beside the name (nav and footer) */
+.nav__logo .brand-mark { width: 28px; height: 28px; border-radius: 7px; flex: none; display: block; }
+.footer--dark .nav__logo .brand-mark { width: 40px; height: 40px; border-radius: 10px; }
+
+/* hero: the frame holds the effect and the terminal, top-aligned with the h1 */
+.hero__media--ui > .stage { position: absolute; inset: 0; }
+@media (max-width: 1023px) { .hero__media--ui > .ly-float { display: none; } }
+
+/* app-frame (sections-library.md, app-frame) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+#engine code { font-family: var(--font-mono); font-size: .9em; }
+
+/* the benchmark table (#speed): 48px rows, each closed by a 1px rule */
+.bench { display: grid; }
+.bench__row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr); gap: var(--s-5); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.bench__head { font-size: var(--t-label); font-weight: 500; color: var(--muted); border-bottom: 0; }
+.bench__ours { font-weight: 500; }
+.proof { margin-top: var(--s-8); }
+.proof p:not(.t-stat) { margin-top: var(--s-2); }
+@media (max-width: 639px) {
+  .bench__row { grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--s-3); padding-block: var(--s-3); }
+  .bench__row > :nth-child(2) { display: none; }
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
+  .proof > .span-3 { grid-column: auto; }
+}
+
+/* the feature cards: one panel height for the group */
+#features .panel { --p-h: 300px; }
+@media (max-width: 639px) { #features .panel { --p-h: 128px; } }
+
+/* the statement (moment: liquid-type), set large on the left line */
+.statement { font: var(--display-weight) clamp(52px, 11.6vw, 168px)/.96 var(--font-display); letter-spacing: var(--display-tracking-xl); max-width: 12ch; }
+.statement__lead { max-width: none; }
+.vision-row { margin-top: var(--s-8); align-items: start; }
+.vision-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.vision-facts li { display: flex; gap: 14px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 17px; line-height: 1.4; }
+.vision-facts li b { color: var(--ink); font-weight: 500; }
+@media (max-width: 1023px) { .vision-facts { grid-column: 1 / -1; margin-top: var(--s-6); } .statement__lead { grid-column: 1 / -1; } }
+
+/* products (#products): three rows, each closed by a 1px rule */
+.products { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; }
+.products > li { display: grid; gap: var(--s-2); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.products > li:first-child { padding-top: 0; }
+.products h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: 0; }
+.products .link { justify-self: start; margin-top: var(--s-1); }
+.frame--diagram { padding: 0; }
+.frame--diagram > .dg { position: absolute; inset: 0; }
+
+/* the FAQ's probe terminal: held still under the left column */
+.probe { margin-top: var(--s-6); max-width: 440px; }
+
+/* ---------------------------------------------------------------- app pages (signup, profile, chat, admin) */
+/* the waitlist form: one field and its button on a line, the note under them */
+.signup { display: grid; gap: var(--s-5); margin-top: var(--s-7); max-width: 560px; }
+.waitlist { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-3); row-gap: var(--s-3); align-items: end; }
+.waitlist__field { grid-column: 1; }
+.waitlist > .btn { grid-column: 2; grid-row: 1; align-self: start; margin-top: calc(1.5em + var(--s-2)); }
+.waitlist__note { grid-column: 1 / -1; }
+.waitlist__trap { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.waitlist-done { display: grid; gap: var(--s-2); padding: var(--s-6); border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.waitlist-done__pos { font: 500 clamp(40px, 5vw, 56px)/1 var(--font-mono); letter-spacing: -0.02em; }
+.signup__alt { display: flex; align-items: center; gap: var(--s-4); }
+.btn--google svg { width: 16px; height: 16px; }
+@media (max-width: 639px) {
+  .waitlist { grid-template-columns: minmax(0, 1fr); }
+  .waitlist > .btn { grid-column: 1; grid-row: auto; margin-top: 0; width: 100%; }
+  .signup__alt { flex-direction: column; align-items: stretch; text-align: center; }
+  .signup__alt .btn { width: 100%; }
+}
+.hero__facts dd.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* admin sign-in: one card in the middle of the screen */
+.admin-login { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: var(--s-5); padding: var(--s-8) var(--gut); }
+.admin-login__card { width: min(420px, calc(100vw - 2 * var(--gut))); display: grid; gap: var(--s-3); padding: var(--s-7); }
+.admin-login__card .nav__logo { margin-bottom: var(--s-5); }
+.admin-login__form { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-5); }
+.admin-login__form .btn { width: 100%; }
+
+/* the chat beta fills the screen under the fixed nav */
+.chat-main { min-height: 100svh; }
+.signup__media { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+.signup__media > .dg { position: absolute; inset: 0; }

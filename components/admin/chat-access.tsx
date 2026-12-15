@@ -84,7 +84,7 @@ export function ChatAccess({
           type="button"
           onClick={() => void grant()}
           disabled={busy || !draft.trim()}
-          className="bg-white px-3.5 py-2 font-mono text-[11px] font-semibold text-[#060606] transition-colors duration-150 hover:bg-[#d8d8d6] disabled:opacity-60"
+          className="bg-accent px-3.5 py-2 font-mono text-[11px] font-semibold text-accent-ink transition-colors duration-150 hover:brightness-110 disabled:opacity-60"
         >
           {busy ? "…" : "grant"}
         </button>

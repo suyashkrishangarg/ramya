@@ -276,7 +276,7 @@ export function ChatClient({ email }: { email: string; name: string | null }) {
   const started = msgs.length > 0;
 
   return (
-    <div className="flex min-h-[calc(100dvh-3.5rem)] w-full pt-14">
+    <div className="flex min-h-[100svh] w-full pt-[var(--nav)]">
       <div className="mx-auto flex w-full max-w-6xl flex-1">
         <section className="relative flex min-w-0 flex-1 flex-col border-line lg:border-r">
           <div
@@ -599,7 +599,7 @@ function Composer({
               type="button"
               onClick={onSend}
               disabled={!draft.trim()}
-              className="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#060606] transition-colors hover:bg-[#d8d8d6] disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-[var(--r-btn)] bg-accent px-3.5 py-1.5 text-[13px] font-semibold text-accent-ink transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
             >
               send ➔
             </button>

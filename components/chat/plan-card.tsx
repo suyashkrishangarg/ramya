@@ -221,7 +221,7 @@ function PlanBody({
               urls,
             )
           }
-          className="rounded-full bg-white px-4 py-1.5 text-[13px] font-semibold text-[#060606] transition-colors hover:bg-[#d8d8d6] disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-[var(--r-btn)] bg-accent px-4 py-1.5 text-[13px] font-semibold text-accent-ink transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {busy ? "running…" : "approve & run ➔"}
         </button>

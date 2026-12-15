@@ -25,11 +25,11 @@ function GoogleIcon() {
  * real google sign-up via supabase auth → /auth/google.
  * rendered only when supabase is configured — the button is always live.
  */
-export function GoogleButton({ label = "continue with google" }: { label?: string }) {
+export function GoogleButton({ label = "Continue with Google" }: { label?: string }) {
   return (
     <a
       href="/auth/google"
-      className="inline-flex items-center justify-center gap-2.5 border border-line-strong bg-white px-5 py-2.5 text-sm font-medium text-[#060606] transition-colors duration-150 hover:bg-[#d8d8d6] active:scale-[0.98] rounded-full"
+      className="btn btn--secondary btn--google"
     >
       <GoogleIcon />
       {label}

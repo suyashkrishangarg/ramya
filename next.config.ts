@@ -4,8 +4,15 @@ const nextConfig: NextConfig = {
   // keep the postgres driver + embedded dev postgres out of the bundle
   serverExternalPackages: ["postgres", "@electric-sql/pglite"],
   poweredByHeader: false,
+  devIndicators: false,
   experimental: {
     optimizePackageImports: ["motion"],
+    // two root layouts ((site) and (app)), so the 404 is app/global-not-found.tsx
+    globalNotFound: true,
+  },
+  async redirects() {
+    // the products page is now a section of the home page
+    return [{ source: "/products", destination: "/#products", permanent: true }];
   },
   images: {
     formats: ["image/avif", "image/webp"],

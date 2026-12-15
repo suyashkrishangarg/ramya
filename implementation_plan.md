@@ -44,7 +44,7 @@ Modified:
   .cursor-glow effect, --font-display in @theme
 - app/page.tsx - FAQ + calculator sections; LiveCounter into CtaBand
 - app/signup/page.tsx - LiveCounter under the capsule
-- app/products/page.tsx - TaskRouter inside aura hybrid-engine block
+- app/products/page.tsx - TaskRouter inside ramharness hybrid-engine block
 - app/about/page.tsx, components/nav.tsx, components/home/hero.tsx - font-display
   + eyebrow adoption; ScrollProgress mounted in nav
 
@@ -75,5 +75,5 @@ invariants: member redirects, admin login, welcome-email skip log.
 2. Consistency pass - .eyebrow utility, spacing, cursor-glow cards
 3. FAQ accordion + live waitlist counter (homepage + signup)
 4. Cost-savings calculator (homepage)
-5. Task-router demo (products / aura section)
+5. Task-router demo (products / ramharness section)
 6. Scroll progress + page transitions

@@ -10,7 +10,7 @@ live site: **https://ramyaai.tech** · admin console at **/admin**
 
 ```
 homepage      /              monochrome editorial landing + waitlist capsule
-products      /products      aura desktop (beta) · ramya flow (video & animation · in idea)
+products      /products      ramharness (beta) · ramya flow (video & animation · in idea)
 about         /about         story + principles
 contact       /contact         contact page
 signup        /signup        waitlist signup page
@@ -207,7 +207,7 @@ launch**. signup + admin login are rate-limited; the signup form has a honeypot.
 ```
 app/
   (public)/page.tsx           homepage (hero · faq · cost calculator · live counter)
-  (public)/products/page.tsx  aura desktop + ramya flow (task-router demo)
+  (public)/products/page.tsx  ramharness + ramya flow (task-router demo)
   (public)/about · /contact   editorial pages
   signup/page.tsx             waitlist signup page
   profile/                    member profile page
