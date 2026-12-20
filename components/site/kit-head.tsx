@@ -11,17 +11,18 @@ const HEAD_SCRIPT =
   "var d=document.documentElement;d.classList.add('m-enter');setTimeout(function(){d.classList.add('m-enter-done')},700);" +
   "d.classList.add('mo-js');setTimeout(function(){d.classList.add('mo-safe')},2500);";
 
+// the pixel site's palette (app/(site)/pixel.css): night soil, bone, moss green, water blue
 const PALETTE = `:root {
-  --p-bg: #111111; --p-surface: #1c1c1c; --p-ink: #f2f2f2; --p-muted: #8f8f8f;
-  --p-accent: #a08672; --p-accent-ink: #111111; --p-action: #a08672; --p-action-ink: #111111;
-  --p-inv-bg: #f2f2f2; --p-inv-surface: #e0e0e0; --p-inv-ink: #111111; --p-inv-muted: #5c5c5c;
-  --p-inv-accent: #a08672; --p-inv-accent-ink: #111111; --p-inv-action: #a08672; --p-inv-action-ink: #111111;
-  --font-display: "Chivo", system-ui, sans-serif;
-  --font-text: "Chivo", system-ui, sans-serif;
-  --font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+  --p-bg: #0b0f0a; --p-surface: #172016; --p-ink: #eef2e6; --p-muted: #a8b3a3;
+  --p-accent: #5fbf4a; --p-accent-ink: #0b0f0a; --p-action: #5fbf4a; --p-action-ink: #0b0f0a;
+  --p-inv-bg: #eef2e6; --p-inv-surface: #dfe6d4; --p-inv-ink: #0b0f0a; --p-inv-muted: #4f5a4b;
+  --p-inv-accent: #1f5f8f; --p-inv-accent-ink: #eef2e6; --p-inv-action: #2f7a33; --p-inv-action-ink: #eef2e6;
+  --font-display: "Pixelify Sans", system-ui, sans-serif;
+  --font-text: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
   --ly-scale: 0.96;
 }`;
 
@@ -64,7 +65,7 @@ export function KitHead({ layered = false, moments = false }: { layered?: boolea
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..700&family=Chivo+Mono:wght@400..500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Space+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap"
       />
       {layered ? (
         <style

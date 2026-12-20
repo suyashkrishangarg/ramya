@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s · ramya ai",
   },
   description:
-    "Join the ramharness waitlist: the ramya ai agent harness that runs routine steps on raminfer, free on your own computer.",
+    "ramya ai: the early access list, the chat beta and your account. raminfer and ramharness are free betas.",
   applicationName: "ramya ai",
   formatDetection: { telephone: false },
   icons: {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111111",
+  themeColor: "#0b0f0a",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

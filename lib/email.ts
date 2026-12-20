@@ -50,14 +50,14 @@ export async function sendWaitlistWelcome({
 <html>
   <body style="margin:0;padding:0;background:#060606;">
     <div style="max-width:520px;margin:0 auto;padding:48px 32px;background:#060606;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;">
-      <p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.2em;color:#6b6b68;">ramya ai · waitlist</p>
+      <p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.2em;color:#6b6b68;">ramya ai · early access</p>
       <h1 style="margin:20px 0 0;font-size:32px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:#fafafa;">thanks for showing<br/>interest in ramya.</h1>
       <p style="margin:20px 0 0;font-size:15px;line-height:1.65;color:#c9c9c7;">
-        ${greeting} you&apos;re officially on the waitlist for <strong style="color:#fafafa;">ramharness</strong> — the universal hybrid agent platform. routine tasks run free on your hardware, deep reasoning escalates to optimized cloud models.
+        ${greeting} you&apos;re on the ramya ai early access list. that means invites to our hosted <strong style="color:#fafafa;">chat beta</strong> and early access to <strong style="color:#fafafa;">ramya flow</strong>. in the meantime, <strong style="color:#fafafa;">ramharness</strong>, our agent harness, is out now as a free beta: <a href="https://ramyaai.tech/ramharness" style="color:#9be36b;">ramyaai.tech/ramharness</a>.
       </p>
       ${positionHtml}
       <p style="margin:0 0 8px;font-size:15px;line-height:1.65;color:#c9c9c7;">
-        your spot is locked, and one signup covers <strong style="color:#fafafa;">ramya flow</strong> early access too. we&apos;ll email you the moment your beta invite is ready — no spam, ever.
+        your spot is locked. we&apos;ll email you the moment your invite is ready — no spam, ever.
       </p>
       <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#6b6b68;">
         — team ramya · ramyaai.tech<br/>local first · cloud when it counts
@@ -69,10 +69,12 @@ export async function sendWaitlistWelcome({
   const text = [
     greeting,
     "",
-    "thanks for showing interest in ramya. you're officially on the waitlist for ramharness — the universal hybrid agent platform.",
+    "thanks for showing interest in ramya. you're on the ramya ai early access list: invites to our hosted chat beta and early access to ramya flow.",
+    "",
+    "ramharness, our agent harness, is out now as a free beta: https://ramyaai.tech/ramharness",
     position ? `\nyour position: #${String(position).padStart(5, "0")}` : "",
     "",
-    "your spot is locked, and one signup covers ramya flow early access too. we'll email you the moment your beta invite is ready — no spam, ever.",
+    "your spot is locked. we'll email you the moment your invite is ready — no spam, ever.",
     "",
     "— team ramya · ramyaai.tech",
   ]

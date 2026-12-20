@@ -1,16 +1,21 @@
 import type { Metadata, Viewport } from "next";
+import { Pixelify_Sans, Silkscreen, Space_Grotesk, VT323 } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
-import { KitScripts } from "@/components/site/kit-scripts";
-import { KitHead, KIT_HTML } from "@/components/site/kit-head";
+import { PixelFX } from "@/components/pixel/fx";
+import { SPRITE_CSS } from "@/components/pixel/textures";
+import "./pixel.css";
 
 /*
-  the public site (/, /about, /contact) — built on the taste kit in public/assets.
-  type: software (an ai company whose shipping product is a developer tool)
-  deal: hero split · nav-mega · close-word · footer-dark · rhythm dark-band · buttons tonal ·
-        mark: the client's own logo · palette lunar-grey-bronze · type chivo + chivo mono ·
-        ground sand · effect gradient-mesh (hero frame) · card ground painterly-landscape (one panel)
-  moments: counter-rolls (#speed, the benchmark figures) · liquid-type (#vision, the statement)
+  the public site (/, /ramharness, /about, /contact): a light, airy page with 2D pixel-game craft
+  in bone paper, ink, moss green and sea blue, with dark game-screen bands for contrast. 9-slice
+  pixel frames and cursors are drawn in code (components/pixel/textures.ts) and every moving part
+  is driven by one effects engine (components/pixel/fx.tsx).
 */
+
+const display = Pixelify_Sans({ subsets: ["latin"], variable: "--f-display", display: "swap" });
+const label = Silkscreen({ subsets: ["latin"], weight: ["400", "700"], variable: "--f-label", display: "swap" });
+const text = Space_Grotesk({ subsets: ["latin"], variable: "--f-text", display: "swap" });
+const term = VT323({ subsets: ["latin"], weight: "400", variable: "--f-term", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ramyaai.tech";
 
@@ -21,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s · ramya ai",
   },
   description:
-    "raminfer, our open-beta engine, runs Qwen and other open models on an ordinary Windows or Linux laptop, up to 35B parameters on 16 GB of RAM.",
+    "raminfer runs open models on an ordinary Windows or Linux laptop, up to 35B parameters on 16 GB of RAM. ramharness is the agent that puts them to work, with any model, in a sandbox.",
   applicationName: "ramya ai",
   authors: [{ name: "ramya ai", url: siteUrl }],
   creator: "ramya ai",
@@ -40,6 +45,8 @@ export const metadata: Metadata = {
     "qwen3.5",
     "hybrid ai agents",
     "ramharness",
+    "ai agent harness",
+    "claude code alternative",
   ],
   formatDetection: { telephone: false },
   alternates: { canonical: "/" },
@@ -49,14 +56,14 @@ export const metadata: Metadata = {
     siteName: "ramya ai",
     title: "ramya ai: local AI that runs on the laptop you own",
     description:
-      "raminfer is in open beta: a free local LLM engine for Windows and Linux laptops.",
+      "raminfer runs open models on your laptop; ramharness is the agent that uses them. Both in free beta.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "ramya ai: local AI that runs on the laptop you own",
     description:
-      "raminfer is in open beta: a free local LLM engine for Windows and Linux laptops.",
+      "raminfer runs open models on your laptop; ramharness is the agent that uses them. Both in free beta.",
   },
   robots: { index: true, follow: true },
   icons: {
@@ -67,7 +74,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111111",
+  themeColor: "#f6f5ee",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -95,16 +102,28 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     downloadUrl: "https://github.com/suyashkrishangarg/raminfer/releases",
   };
+  const harness = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "ramharness",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Windows 10, Windows 11, Linux, macOS",
+    softwareVersion: "0.3.0",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    downloadUrl: "https://github.com/suyashkrishangarg/ramharness/releases/latest",
+  };
 
   return (
-    <html {...KIT_HTML} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${label.variable} ${text.variable} ${term.variable}`} suppressHydrationWarning>
       <head>
-        <KitHead moments />
+        {/* hide what animates in only when scripts run, before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <style dangerouslySetInnerHTML={{ __html: SPRITE_CSS }} />
       </head>
-      <body suppressHydrationWarning>
-        <JsonLd data={[organization, app]} />
+      <body>
+        <JsonLd data={[organization, app, harness]} />
         {children}
-        <KitScripts />
+        <PixelFX />
       </body>
     </html>
   );

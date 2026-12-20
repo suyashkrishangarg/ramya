@@ -12,9 +12,9 @@ const LANES = `<div class="dg" data-diagram='{"layout":"lanes","alt":"ramharness
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Join the ramharness waitlist",
+  title: "Join the early access list",
   description:
-    "Join the waitlist for ramharness, the ramya ai agent harness that runs routine steps on raminfer for free. One signup covers Ramya Flow early access too.",
+    "Join the ramya ai early access list for invites to the hosted chat beta and early access to Ramya Flow. ramharness itself is out now as a free beta.",
   alternates: { canonical: "/signup" },
 };
 
@@ -22,7 +22,7 @@ type SignupProps = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-/** the one place to join the waitlist */
+/** the one place to join the early access list */
 export default async function SignupPage({ searchParams }: SignupProps) {
   // already a member? straight to their place in line
   const member = await getCurrentMember();
@@ -43,12 +43,12 @@ export default async function SignupPage({ searchParams }: SignupProps) {
               <div className="hero__text span-5">
                 <p className="hero__kicker">
                   <span className="dot" aria-hidden="true" />
-                  Free during the beta
+                  Free to join
                 </p>
-                <h1 id="hero-h">Join the ramharness waitlist</h1>
+                <h1 id="hero-h">Join the ramya ai early access list</h1>
                 <p className="hero__lead">
-                  ramharness is our agent harness: routine steps run free on raminfer, on your own computer,
-                  and only the hard ones go to a low-cost cloud model. One signup covers Ramya Flow too.
+                  ramharness, our agent harness, is out now as a free beta: <a className="link" href="/ramharness">get it here</a>.
+                  Join the list for invites to our hosted chat beta and early access to Ramya Flow.
                 </p>
                 <div className="signup">
                   <WaitlistCapsule />
@@ -74,7 +74,7 @@ export default async function SignupPage({ searchParams }: SignupProps) {
           </div>
         </section>
       </main>
-      <SiteFooter h2="Try raminfer while you wait" line="The engine ramharness runs on is free for Windows and Linux today." />
+      <SiteFooter h2="Try ramharness today" line="The agent and the engine it runs on are both free betas." />
     </>
   );
 }

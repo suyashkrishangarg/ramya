@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { SiteFooter, SiteNav } from "@/components/site/shell";
-import { RELEASES } from "@/components/site/chrome";
+import { HARNESS_SETUP } from "@/components/site/chrome";
 import { getCurrentMember } from "@/lib/member";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Your place on the waitlist",
+  title: "Your place on the list",
   robots: { index: false, follow: false },
 };
 
@@ -30,13 +30,13 @@ export default async function ProfilePage() {
                   <span className="dot" aria-hidden="true" />
                   {first ? `Welcome back, ${first}` : "Welcome back"}
                 </p>
-                <h1 id="hero-h">Your place on the ramharness waitlist</h1>
+                <h1 id="hero-h">Your place on the ramya ai list</h1>
                 <p className="hero__lead">
-                  Your place is kept, and we will email you the day the beta opens. Ramya Flow early access comes with it.
-                  Until then, raminfer runs on your computer today.
+                  Your place is kept, and we will email you when your chat beta invite is ready. Ramya Flow early access
+                  comes with it. ramharness and raminfer are free to download today.
                 </p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href={RELEASES}>Download raminfer</a>
+                  <a className="btn btn--primary" href={HARNESS_SETUP}>Download ramharness</a>
                   <a className="btn btn--secondary" href="/auth/signout">Sign out</a>
                 </div>
               </div>
@@ -50,7 +50,7 @@ export default async function ProfilePage() {
           </div>
         </section>
       </main>
-      <SiteFooter h2="Try raminfer while you wait" line="The engine ramharness runs on is free for Windows and Linux today." />
+      <SiteFooter h2="Try ramharness while you wait" line="The agent and the engine it runs on are both free betas." />
     </>
   );
 }
