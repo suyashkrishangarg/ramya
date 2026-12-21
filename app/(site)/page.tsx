@@ -334,13 +334,13 @@ export default async function Home({ searchParams }: HomeProps) {
                   <PixelIcon name="window" size={44} />
                   <div>
                     <h3 className="px-h3">ramharness</h3>
-                    <p className="px-small">{HARNESS_VERSION} · Windows 10 and 11, x64</p>
+                    <p className="px-small">{HARNESS_VERSION} · Windows app and CLI · CLI for Linux and macOS</p>
                   </div>
                 </div>
                 <a className="px-btn" href={HARNESS_SETUP} style={{ justifySelf: "start" }}>
                   Download the installer
                 </a>
-                <p className="px-small">The desktop app plus the ramharness command on your PATH, for your user only. Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway.</p>
+                <p className="px-small">Windows 10 and 11, x64. The desktop app plus the ramharness command on your PATH, for your user only, and it sets up Node.js, trail and the ego lite browser (ego lite asks for administrator approval once). Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway.</p>
                 <p className="px-dl__label">CLI only, for servers and CI</p>
                 <div className="px-code">
                   <pre id="cli-install">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.ps1 --dir $env:TEMP --clobber
@@ -349,8 +349,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\install.ps1"`}</
                     Copy
                   </button>
                 </div>
+                <p className="px-dl__label">Linux and macOS, x64 and arm64</p>
+                <div className="px-code">
+                  <pre id="unix-install">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh`}</pre>
+                  <button className="px-copy" type="button" data-copy="unix-install">
+                    Copy
+                  </button>
+                </div>
                 <p className="px-small">
-                  Also: <a href={HARNESS_RELEASES}>the VS Code extension (.vsix)</a>, and <a href={HARNESS_GITHUB}>build from source</a> on Linux and macOS.
+                  Also: <a href={HARNESS_RELEASES}>the VS Code extension (.vsix)</a>, and <a href={HARNESS_GITHUB}>build from source</a>.
                 </p>
               </div>
               <div className="px-dl px-frame" data-fx="dissolve">

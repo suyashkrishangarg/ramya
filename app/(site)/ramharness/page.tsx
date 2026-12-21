@@ -23,7 +23,7 @@ import { COMPARE, COMPARE_COLS, HARNESS_COMMANDS, HARNESS_FEATURES, LAYERS, PROV
 export const metadata: Metadata = {
   title: "ramharness: an open agent harness for any model",
   description:
-    "An open agent harness for coding and knowledge work: any model, local or cloud, in a sandbox, with a session log you can replay. Desktop app, CLI and VS Code extension, free for Windows.",
+    "An open agent harness for coding and knowledge work: any model, local or cloud, in a sandbox, with a session log you can replay. Desktop app, CLI and VS Code extension, free for Windows, with the CLI on Linux and macOS.",
   alternates: { canonical: "/ramharness" },
   openGraph: {
     title: "ramharness: an open agent harness for any model",
@@ -79,7 +79,7 @@ export default function RamharnessPage() {
           accent="for any model."
           lead={
             <>
-              For coding and knowledge work. <b>Any model, local or cloud, in a sandbox, with a session log you can replay.</b> Desktop app, CLI and VS Code extension, from one Windows installer.
+              For coding and knowledge work. <b>Any model, local or cloud, in a sandbox, with a session log you can replay.</b> Desktop app, CLI and VS Code extension, from one Windows installer, and the CLI on Linux and macOS.
             </>
           }
           morph="lock,log,route"
@@ -93,7 +93,7 @@ export default function RamharnessPage() {
             </a>
           </div>
           <p className="px-hero__note" data-fx="rise">
-            <span>Windows 10 and 11 installer · CLI builds on Linux and macOS</span>
+            <span>Windows 10 and 11 installer · CLI for Linux and macOS, x64 and arm64</span>
             <a className="px-link" href={HARNESS_NOTES}>
               What&apos;s new in {HARNESS_VERSION}
             </a>
@@ -348,7 +348,7 @@ export default function RamharnessPage() {
               </div>
               <div className="px-tabs__panel px-frame px-frame--dark" data-tab="a">
                 <p>
-                  Download and run the installer. It installs for your user only (no admin rights) into <code>%LOCALAPPDATA%\ramharness</code>, adds a Start menu entry and puts <code>ramharness</code> on your PATH. Uninstall from Settings → Apps.
+                  Download and run the installer. It installs for your user only into <code>%LOCALAPPDATA%\ramharness</code>, adds a Start menu entry and puts <code>ramharness</code> on your PATH. Then it sets up Node.js, trail and the ego lite browser; ego lite asks for administrator approval once. Uninstall from Settings → Apps.
                 </p>
                 <a className="px-btn px-btn--moss" href={HARNESS_SETUP}>
                   ramharness-setup-x64.exe
@@ -356,7 +356,7 @@ export default function RamharnessPage() {
                 <p className="px-small">Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway.</p>
               </div>
               <div className="px-tabs__panel px-frame px-frame--dark" data-tab="b">
-                <p>For servers and CI. The script checks the download&apos;s SHA-256 and puts ramharness.exe on your PATH.</p>
+                <p>For servers and CI. The script checks the download&apos;s SHA-256 and puts ramharness on your PATH. On Windows:</p>
                 <div className="px-code">
                   <pre id="inst-cli">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.ps1 --dir $env:TEMP --clobber
 powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\install.ps1"`}</pre>
@@ -364,8 +364,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\install.ps1"`}</
                     Copy
                   </button>
                 </div>
+                <p>On Linux and macOS, x64 and arm64:</p>
+                <div className="px-code">
+                  <pre id="inst-unix">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh`}</pre>
+                  <button className="px-copy" type="button" data-copy="inst-unix">
+                    Copy
+                  </button>
+                </div>
                 <p className="px-small">
-                  Or unzip the windows-x64 zip from <a href={HARNESS_RELEASES}>the latest release</a> yourself.
+                  On Linux the sandbox needs Bubblewrap. Or unpack a zip or tarball from <a href={HARNESS_RELEASES}>the latest release</a> yourself.
                 </p>
               </div>
               <div className="px-tabs__panel px-frame px-frame--dark" data-tab="c">
