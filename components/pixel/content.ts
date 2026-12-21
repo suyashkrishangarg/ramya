@@ -55,7 +55,7 @@ export const RAMINFER_COMMANDS: [string, string][] = [
 
 export const HARNESS_FEATURES: { icon: IconName; title: string; body: string }[] = [
   { icon: "route", title: "Any model, with routing", body: "Fallback chains for outages and rate limits, escalation to a stronger model when a turn struggles, a cheap model for summaries." },
-  { icon: "lock", title: "Safe by default", body: "An operating-system sandbox for every command: AppContainer and MXC on Windows, bubblewrap on Linux, Seatbelt on macOS. Network off until you allow it." },
+  { icon: "lock", title: "Safe by default", body: "An operating-system sandbox for every command: MXC on Windows 11, bubblewrap on Linux, Seatbelt on macOS. Windows 10 has none yet. Network off until you allow it." },
   { icon: "scroll", title: "Nothing is lost", body: "A durable event log you can replay. Crash recovery never re-runs a tool. Checkpoints, and rewind to any of them." },
   { icon: "heart", title: "Claude Code compatible", body: "Its skills, hooks (34 events), plugins, slash commands, output styles, custom agents, MCP servers and .lsp.json work unchanged." },
   { icon: "people", title: "The full agent tool kit", body: "Subagents and agent teams, plan mode, git worktrees, background commands, scheduled prompts, web search, computer use." },
@@ -107,7 +107,7 @@ export const FAQ: [string, string][] = [
   ["Are the betas free?", "Yes. raminfer and ramharness are free to download and run, and both are open source. raminfer needs no account; ramharness needs a local model or your own API key for a cloud one."],
   ["Will raminfer run on my computer?", "Windows 10 or 11, or Linux, on a 64-bit Intel or AMD processor with AVX2. No graphics card is needed; Vulkan and NVIDIA GPUs are used when present. Macs are not supported yet."],
   ["Does anything I type go online?", "With raminfer, no: the model runs on your processor. With ramharness, only the steps you send to a cloud provider leave your machine, and commands have no network until you allow it."],
-  ["Which systems does ramharness support?", "The one-click installer is for Windows 10 and 11 (x64) and gives you the desktop app and the ramharness command. On Linux and macOS, build the CLI from source with Rust."],
+  ["Which systems does ramharness support?", "The one-click installer is for Windows 10 and 11 (x64) and gives you the desktop app and the ramharness command. On Linux and macOS (x64 and arm64), install.sh from the release installs the CLI."],
   ["Windows warned me about the installer.", "The ramharness installer is not code-signed yet, so SmartScreen may ask. Choose More info, then Run anyway. It installs for your user only, without admin rights."],
   ["How do I report a bug?", "Open an issue on the project's GitHub with the command you ran. For raminfer add what raminfer probe prints; for ramharness, what ramharness doctor prints."],
 ];

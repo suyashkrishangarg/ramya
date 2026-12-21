@@ -172,11 +172,11 @@ export default function RamharnessPage() {
                 id="safety-h"
                 title="Every command runs"
                 accent="in a sandbox."
-                lead="The operating system enforces it, on Windows too. The network is off until you allow it, and permissions use Claude Code's rule syntax."
+                lead="The operating system enforces it, on Windows 11 too. Windows 10 has no sandbox yet. The network is off until you allow it, and permissions use Claude Code's rule syntax."
               />
               <ul className="px-feats" data-stagger>
                 {[
-                  ["window", "Windows", "MXC and AppContainer"],
+                  ["window", "Windows 11", "MXC"],
                   ["term", "Linux", "bubblewrap"],
                   ["lock", "macOS", "Seatbelt"],
                 ].map(([i, t, b]) => (
