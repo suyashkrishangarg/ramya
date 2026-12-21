@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Pixelify_Sans, Silkscreen, Space_Grotesk, VT323 } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { PixelFX } from "@/components/pixel/fx";
-import { SPRITE_CSS } from "@/components/pixel/textures";
+import { DISSOLVE_CSS } from "@/components/pixel/textures";
 import "./pixel.css";
 
 /*
-  the public site (/, /ramharness, /about, /contact): a light, airy page with 2D pixel-game craft
-  in bone paper, ink, moss green and sea blue, with dark game-screen bands for contrast. 9-slice
-  pixel frames and cursors are drawn in code (components/pixel/textures.ts) and every moving part
-  is driven by one effects engine (components/pixel/fx.tsx).
+  the public site (/, /raminfer, /ramharness, /about, /contact): a summer afternoon in pixels. Bone
+  paper, ink, moss green and sea blue, with dark game-screen bands for contrast. The worlds and the
+  leaf layer are canvases (components/pixel/world.ts); every moving part is driven by one effects
+  engine (components/pixel/fx.tsx); the dither masks come from components/pixel/textures.ts.
 */
 
 const display = Pixelify_Sans({ subsets: ["latin"], variable: "--f-display", display: "swap" });
@@ -22,11 +22,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ramyaai.tech";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ramya ai: local AI that runs on the laptop you own",
+    default: "ramya ai: big models on the computer you already own",
     template: "%s · ramya ai",
   },
   description:
-    "raminfer runs open models on an ordinary Windows or Linux laptop, up to 35B parameters on 16 GB of RAM. ramharness is the agent that puts them to work, with any model, in a sandbox.",
+    "raminfer is the fastest way to run models up to 40B parameters on your own computer. ramharness is an open agent harness for coding and knowledge work: any model, local or cloud, in a sandbox, with a session log you can replay.",
   applicationName: "ramya ai",
   authors: [{ name: "ramya ai", url: siteUrl }],
   creator: "ramya ai",
@@ -54,22 +54,22 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "ramya ai",
-    title: "ramya ai: local AI that runs on the laptop you own",
+    title: "ramya ai: big models on the computer you already own",
     description:
-      "raminfer runs open models on your laptop; ramharness is the agent that uses them. Both in free beta.",
+      "raminfer runs models up to 40B on your own computer; ramharness is an open agent harness for any model, in a sandbox. Both free and open source.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ramya ai: local AI that runs on the laptop you own",
+    title: "ramya ai: big models on the computer you already own",
     description:
-      "raminfer runs open models on your laptop; ramharness is the agent that uses them. Both in free beta.",
+      "raminfer runs models up to 40B on your own computer; ramharness is an open agent harness for any model, in a sandbox. Both free and open source.",
   },
   robots: { index: true, follow: true },
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
-    apple: "/ramya_logo_blackbg.png",
+    apple: "/brand/apple-touch-icon.png",
   },
 };
 
@@ -87,9 +87,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     name: "ramya ai",
     alternateName: ["ramya", "ramyaai"],
     url: siteUrl,
-    logo: `${siteUrl}/ramya_logo_blackbg.png`,
+    logo: `${siteUrl}/brand/icon-512.png`,
     description:
-      "ramya ai builds local-first AI: raminfer runs open models on your own computer, and ramharness sends only the hard steps to the cloud.",
+      "ramya ai builds open-source AI tools: raminfer runs models up to 40B on your own computer, and ramharness is an open agent harness for any model, local or cloud.",
     foundingLocation: { "@type": "Place", name: "India" },
   };
   const app = {
@@ -118,7 +118,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* hide what animates in only when scripts run, before the first paint */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <style dangerouslySetInnerHTML={{ __html: SPRITE_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: DISSOLVE_CSS }} />
       </head>
       <body>
         <JsonLd data={[organization, app, harness]} />

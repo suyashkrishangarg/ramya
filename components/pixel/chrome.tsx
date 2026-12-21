@@ -1,6 +1,10 @@
-/* the public site's announcement bar, nav and footer (app/(site)/pixel.css: .px-announce, .px-nav, .px-foot). */
+/*
+  the frame of every public page: the announcement strip, the floating nav, the leaf layer, the
+  afternoon hero of the inner pages, and the evening footer (styles in app/(site)/pixel.css).
+*/
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import {
   EMAIL,
   GITHUB,
@@ -12,113 +16,153 @@ import {
   ISSUES,
   RELEASES,
 } from "@/components/site/chrome";
-import { Bot, Sparkle } from "./sprites";
+import { Kicker, Morph, Words } from "./ui";
 
 export function Logo() {
   return (
     <Link className="px-logo" href="/" aria-label="ramya ai, home">
-      <span className="px-logo__mark">
-        <Image src="/ramya_logo_whitebg.png" width={28} height={28} alt="" priority />
-      </span>
+      <Image className="px-logo__mark" src="/brand/ramya-mark-pixel-moss.svg" width={24} height={26} alt="" priority unoptimized />
       <span className="px-logo__word">ramya ai</span>
     </Link>
   );
 }
 
-export function PixelNav({ current }: { current?: "home" | "ramharness" | "about" | "contact" }) {
-  const cur = (k: string) => (current === k ? { "aria-current": "page" as const } : {});
+type Page = "home" | "ramharness" | "raminfer" | "about" | "contact";
+
+export function PixelNav({ current }: { current?: Page }) {
+  const cur = (k: Page) => (current === k ? { "aria-current": "page" as const } : {});
   return (
-    <header className="px-nav">
-      <a className="px-skip" href="#main">
-        Skip to content
-      </a>
-      <Link className="px-announce" href="/ramharness">
-        <span className="px-announce__sp" aria-hidden="true">
-          <Sparkle scale={1} />
-          <Sparkle scale={2} />
-        </span>
-        <span>
-          ramharness {HARNESS_VERSION} is live: desktop app, CLI and VS Code. <u>Get it</u>
-        </span>
-        <span className="px-announce__sp" aria-hidden="true">
-          <Sparkle scale={2} />
-          <Sparkle scale={1} />
-        </span>
-      </Link>
-      <div className="px-nav__bar">
-        <Logo />
-        <nav className="px-nav__menu" aria-label="Main">
-          <Link className="px-nav__link" href="/#products">
-            Products
-          </Link>
-          <Link className="px-nav__link" href="/ramharness" {...cur("ramharness")}>
-            ramharness
-          </Link>
-          <Link className="px-nav__link" href="/#raminfer">
-            raminfer
-          </Link>
-          <Link className="px-nav__link" href="/about" {...cur("about")}>
-            About
-          </Link>
-          <Link className="px-nav__link" href="/contact" {...cur("contact")}>
-            Contact
-          </Link>
-          <Link className="px-btn px-btn--ink px-nav__only-sm" href="/#download">
-            Download
-          </Link>
-        </nav>
-        <div className="px-nav__actions">
-          <a className="px-btn px-btn--light px-btn--sm" href={HARNESS_GITHUB}>
-            GitHub
-          </a>
-          <Link className="px-btn px-btn--ink px-btn--sm" href="/#download">
-            Download
-          </Link>
+    <>
+      <canvas className="px-leaves" aria-hidden="true" />
+      <header className="px-nav">
+        <a className="px-skip" href="#main">
+          Skip to content
+        </a>
+        <Link className="px-announce" href="/ramharness">
+          <span className="px-announce__tag">New</span>
+          <span>
+            ramharness {HARNESS_VERSION}: desktop app, CLI and VS Code extension, with a one-click Windows installer
+          </span>
+          <span className="px-announce__go" aria-hidden="true">
+            →
+          </span>
+        </Link>
+        <div className="px-nav__wrap">
+          <nav className="px-nav__bar" aria-label="Main">
+            <Logo />
+            <div className="px-nav__menu" id="px-menu">
+              <Link className="px-nav__link" href="/ramharness" {...cur("ramharness")}>
+                ramharness
+              </Link>
+              <Link className="px-nav__link" href="/raminfer" {...cur("raminfer")}>
+                raminfer
+              </Link>
+              <Link className="px-nav__link" href="/raminfer#bench">
+                Benchmarks
+              </Link>
+              <Link className="px-nav__link" href="/about" {...cur("about")}>
+                About
+              </Link>
+              <Link className="px-nav__link" href="/contact" {...cur("contact")}>
+                Contact
+              </Link>
+            </div>
+            <div className="px-nav__actions">
+              <a className="px-btn px-btn--light px-btn--sm px-nav__gh" href={HARNESS_GITHUB}>
+                GitHub
+              </a>
+              <Link className="px-btn px-btn--sm" href="/#download">
+                Download
+              </Link>
+              <button className="px-nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="px-menu" data-nav-toggle>
+                <span />
+                <span />
+                <span />
+              </button>
+            </div>
+          </nav>
+          <span className="px-xp" aria-hidden="true">
+            <i />
+          </span>
         </div>
-        <button className="px-nav__toggle" type="button" aria-expanded="false" aria-label="Menu" data-nav-toggle data-no-burst>
-          <span />
-          <span />
-          <span />
-        </button>
-      </div>
-      <div className="px-xp" aria-hidden="true">
-        <i />
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
 
-export function PixelFooter({ title, line }: { title: string; line: string }) {
+/** the afternoon world behind an inner page's opening */
+export function PageHero({
+  scene = "day",
+  kicker,
+  title,
+  accent,
+  lead,
+  children,
+  morph,
+  side,
+}: {
+  scene?: "day" | "golden";
+  kicker: string;
+  title: string;
+  accent?: string;
+  lead: ReactNode;
+  children?: ReactNode;
+  morph?: string;
+  side?: ReactNode;
+}) {
+  const n = title.split(" ").length;
+  return (
+    <section className={`px-hero px-hero--page${side ? " px-hero--side" : ""}`} aria-labelledby="hero-h">
+      <canvas className="px-scene" data-scene={scene} aria-hidden="true" />
+      <div className="px-wrap px-hero__grid">
+        <div className="px-hero__text">
+          <Kicker tone="sea">{kicker}</Kicker>
+          <h1 className="px-h1" id="hero-h" data-fx="drop">
+            <Words text={title} />
+            {accent ? (
+              <span className="px-h1__pix px-pix">
+                <Words text={accent} from={n} />
+              </span>
+            ) : null}
+          </h1>
+          <p className="px-lead px-lead--glass" data-fx="rise">
+            {lead}
+          </p>
+          {children}
+        </div>
+        {side ? <div className="px-hero__side" data-fx="dissolve">{side}</div> : morph ? <Morph shape={morph} className="px-morph--hero" /> : null}
+      </div>
+    </section>
+  );
+}
+
+export function PixelFooter({ title, line, accent = "Press start." }: { title: string; line: string; accent?: string }) {
   return (
     <footer className="px-foot">
-      <section className="px-close px-close--art" aria-labelledby="close-h">
-        <Image
-          className="px-close__img"
-          src="/art/footer-panorama.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          aria-hidden="true"
-        />
-        <div className="px-close__scrim" aria-hidden="true" />
-        <canvas className="px-close__flies" data-fireflies="26" aria-hidden="true" />
-        <div className="px-wrap px-close__in" data-reveal>
-          <p className="px-kicker px-kicker--line px-kicker--light">Free open betas</p>
-          <h2 className="px-h2" id="close-h">
-            {title}
+      <section className="px-dusk" aria-labelledby="dusk-h">
+        <canvas className="px-scene" data-scene="dusk" aria-hidden="true" />
+        <div className="px-wrap px-dusk__in">
+          <Kicker tone="light">Free open betas</Kicker>
+          <h2 className="px-h2" id="dusk-h" data-fx="drop">
+            <Words text={title} />{" "}
+            <span className="px-dusk__accent">
+              <Words text={accent} from={title.split(" ").length} />
+            </span>
           </h2>
-          <p className="px-lead">{line}</p>
-          <div className="px-row px-row--center">
-            <a className="px-btn px-btn--moss px-btn--lg" href={HARNESS_SETUP}>
+          <p className="px-lead" data-fx="rise">
+            {line}
+          </p>
+          <div className="px-row px-row--center" data-fx="rise">
+            <a className="px-btn px-btn--moss px-btn--lg" href={HARNESS_SETUP} data-gather>
               Get ramharness
             </a>
-            <a className="px-btn px-btn--light px-btn--lg" href={RELEASES}>
+            <a className="px-btn px-btn--light px-btn--lg" href={RELEASES} data-gather>
               Get raminfer
             </a>
           </div>
-        </div>
-        <div className="px-close__ground" aria-hidden="true">
-          <Bot />
+          <p className="px-dusk__hint" aria-hidden="true">
+            hover a button and the fireflies gather
+          </p>
         </div>
       </section>
       <div className="px-foot__main">
@@ -126,13 +170,13 @@ export function PixelFooter({ title, line }: { title: string; line: string }) {
           <div className="px-foot__cols">
             <div className="px-foot__brand">
               <Logo />
-              <p>Local-first AI, built in India.</p>
+              <p>Open-source AI, built in India. Fast local inference and an agent harness you can trust.</p>
             </div>
             <div>
               <h3>raminfer</h3>
               <ul>
-                <li><Link href="/#raminfer">The engine</Link></li>
-                <li><Link href="/#speed">Benchmarks</Link></li>
+                <li><Link href="/raminfer">The engine</Link></li>
+                <li><Link href="/raminfer#bench">Benchmarks</Link></li>
                 <li><a href={GUIDE}>Guide</a></li>
                 <li><a href={GITHUB}>Source</a></li>
               </ul>
@@ -147,7 +191,7 @@ export function PixelFooter({ title, line }: { title: string; line: string }) {
               </ul>
             </div>
             <div>
-              <h3>Company</h3>
+              <h3>ramya ai</h3>
               <ul>
                 <li><Link href="/about">About</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
@@ -161,8 +205,8 @@ export function PixelFooter({ title, line }: { title: string; line: string }) {
             ramya ai
           </p>
           <div className="px-foot__legal">
-            <span>© 2026 ramya ai</span>
-            <span>Product names and logos are trademarks of their owners</span>
+            <span>© 2026 ramya ai · built in India</span>
+            <span>raminfer is MIT-licensed · ramharness is Apache-2.0</span>
           </div>
         </div>
       </div>

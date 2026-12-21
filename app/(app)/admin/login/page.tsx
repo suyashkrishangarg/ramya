@@ -18,7 +18,7 @@ export default async function AdminLoginPage() {
     <main id="top" className="admin-login">
       <div className="admin-login__card card m-nolift">
         <a className="nav__logo" href="/">
-          <img className="brand-mark" src="/ramya_logo_blackbg.png" width={28} height={28} alt="" />
+          <img className="brand-mark" src="/brand/icon-192.png" width={28} height={28} alt="" />
           ramya ai
         </a>
         <h1 className="t-h3">Sign in to the admin console</h1>

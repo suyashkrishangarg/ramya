@@ -15,7 +15,7 @@ export function Logo({
         style={{ width: size, height: size }}
       >
         <Image
-          src="/ramya_logo_blackbg.png"
+          src="/brand/icon-192.png"
           alt="ramya ai"
           width={size}
           height={size}

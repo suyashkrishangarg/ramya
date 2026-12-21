@@ -21,7 +21,7 @@ const ARROW =
   '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 
 const LOGO = (href: string) =>
-  `<a class="nav__logo" href="${href}"><img class="brand-mark" src="/ramya_logo_blackbg.png" width="28" height="28" alt="">ramya ai</a>`;
+  `<a class="nav__logo" href="${href}"><img class="brand-mark" src="/brand/icon-192.png" width="28" height="28" alt="">ramya ai</a>`;
 
 export function navHtml(base: "" | "/", current?: "about" | "contact", opts: { member?: boolean } = {}) {
   const top = base === "" ? "#top" : "/";
@@ -31,9 +31,9 @@ export function navHtml(base: "" | "/", current?: "about" | "contact", opts: { m
     <a class="skip-link" href="#top">Skip to content</a>
     ${LOGO(top)}
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="/#raminfer">raminfer</a></div>
+      <div class="nav__item"><a class="nav__link" href="/raminfer">raminfer</a></div>
       <div class="nav__item"><a class="nav__link" href="/ramharness">ramharness</a></div>
-      <div class="nav__item"><a class="nav__link" href="/#route">How it routes</a></div>
+      <div class="nav__item"><a class="nav__link" href="/raminfer#bench">Benchmarks</a></div>
       <div class="nav__item"><a class="nav__link" href="/about"${cur("about")}>About</a></div>
     </nav>
     <div class="nav__actions">
@@ -63,7 +63,7 @@ export function footerHtml(base: "" | "/", close: { h2: string; line: string }) 
           ${LOGO(top)}
           <p class="footer__lede">Local-first AI, built in India.</p>
         </div>
-        <div class="span-2 footer__col"><h3>raminfer</h3><ul><li><a href="/#raminfer">The engine</a></li><li><a href="/#speed">Benchmarks</a></li><li><a href="/#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>raminfer</h3><ul><li><a href="/raminfer">The engine</a></li><li><a href="/raminfer#bench">Benchmarks</a></li><li><a href="/#faq">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>ramharness</h3><ul><li><a href="/ramharness">Overview</a></li><li><a href="/ramharness#install">Install</a></li><li><a href="/signup">Early access list</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="${GITHUB}">GitHub</a></li><li><a href="${GUIDE}">Guide</a></li><li><a href="${ISSUES}">Issues</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div>
