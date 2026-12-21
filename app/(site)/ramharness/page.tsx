@@ -62,7 +62,7 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
     items: [
       "A sidebar chat beside your code",
       "Sees the active file and your selection",
-      "Inline diffs you accept or reject",
+      "Edits open in the diff view; undo a turn's changes",
       <>Install with <code>code --install-extension</code></>,
     ],
   },
@@ -141,7 +141,7 @@ export default function RamharnessPage() {
                 id="feat-h"
                 title="The full agent"
                 accent="tool kit."
-                lead="Plus git worktrees, background commands with live output, scheduled prompts, web fetch and search, images, computer use, language servers, and document skills for Word, Excel, PowerPoint and PDF."
+                lead="Plus git worktrees, background commands with live output, scheduled prompts, web fetch and search, a browser on your own computer (ego lite), images, computer use, language servers, and document skills for Word, Excel, PowerPoint and PDF."
               />
               <Morph shape="heart" tone="moss" />
             </div>
