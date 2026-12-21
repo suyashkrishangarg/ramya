@@ -10,7 +10,7 @@ import {
 } from "@/components/site/chrome";
 import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
-import { HarnessApp, Morph, SectionHead, Terminal } from "@/components/pixel/ui";
+import { Morph, SectionHead } from "@/components/pixel/ui";
 import { COMPARE, COMPARE_COLS, HARNESS_COMMANDS, HARNESS_FEATURES, LAYERS, PROVIDERS } from "@/components/pixel/content";
 
 /*
@@ -95,21 +95,6 @@ export default function RamharnessPage() {
           </p>
         </PageHero>
 
-        {/* ---------------- the app ---------------- */}
-        <section className="px-section px-agent" aria-labelledby="app-h">
-          <div className="px-wrap">
-            <SectionHead
-              center
-              kicker="Watch a task"
-              id="app-h"
-              title="It asks before it acts,"
-              accent="and remembers everything."
-              lead="Read, edit, ask, run, report. Every step is written to a durable log, so a crash never re-runs a tool and any change can be rewound."
-            />
-            <HarnessApp />
-          </div>
-        </section>
-
         {/* ---------------- three ways in ---------------- */}
         <section className="px-section px-tint" aria-labelledby="ways-h">
           <div className="px-wrap">
@@ -136,20 +121,6 @@ export default function RamharnessPage() {
                 </article>
               ))}
             </div>
-            <Terminal
-              className="px-agent__cli"
-              title="ramharness chat"
-              meta="PowerShell"
-              label="A terminal running ramharness with the Gemini provider: it lists files, plans, and finishes with a summary line"
-              lines={[
-                { kind: "cmd", text: "ramharness chat --provider gemini" },
-                { kind: "out", text: "› add retry with backoff to fetch()", dim: true },
-                { kind: "tool", name: "Grep", text: "fn fetch  · 3 files" },
-                { kind: "tool", name: "Edit", text: "src/net.rs  +18 −2" },
-                { kind: "tool", name: "Bash", text: "cargo test net::  ok" },
-                { kind: "ok", text: "✓ Worked 21s · checkpoint saved" },
-              ]}
-            />
           </div>
         </section>
 

@@ -1,6 +1,7 @@
 /* small building blocks shared by the public pages (styles in app/(site)/pixel.css). */
 import { Fragment, type ReactNode } from "react";
 import { BENCH, MACHINE } from "./content";
+import { PixelIcon, type IconName } from "./pixel-icon";
 
 /** a heading whose words drop in one after another, like blocks landing */
 export function Words({ text, from = 0 }: { text: string; from?: number }) {
@@ -161,45 +162,14 @@ export function BenchBars({ rows = BENCH }: { rows?: typeof BENCH }) {
   );
 }
 
-/** the ramharness desktop app, as a picture whose conversation plays out when it is seen */
-export function HarnessApp({ className = "" }: { className?: string }) {
+/** a small living pixel world (the same afternoon as the heroes) with a big pixel icon floating in it */
+export function SceneArt({ scene = "day", icon, className = "" }: { scene?: "day" | "golden"; icon: IconName; className?: string }) {
   return (
-    <figure
-      className={`px-app ${className}`}
-      aria-label="The ramharness desktop app fixing a failing test: it reads a file, edits it, asks before running the tests, and reports 14 passed"
-      data-term
-    >
-      <div className="px-app__bar" aria-hidden="true">
-        <span className="px-dots"><i /><i /><i /></span>
-        <span className="px-app__title">ramharness</span>
-        <span className="px-app__meta">raminfer · Qwen3.5-4B</span>
-      </div>
-      <div className="px-app__body" aria-hidden="true">
-        <div className="px-app__side">
-          <span className="px-app__label">Sessions</span>
-          <span className="px-app__item is-on">Fix the parser test</span>
-          <span className="px-app__item">Add retry to fetch</span>
-          <span className="px-app__item">Tidy the README</span>
-          <span className="px-app__label">Mode</span>
-          <span className="px-app__chip">workspace-write</span>
-          <span className="px-app__chip px-app__chip--sea">approvals on</span>
-        </div>
-        <div className="px-app__main">
-          <div className="px-app__me px-term__ln" data-ln="600">The parser crashes on empty header names. Fix it and run the tests.</div>
-          <div className="px-app__step px-term__ln" data-ln="450"><b>Read</b> src/parse.rs</div>
-          <div className="px-app__diff px-term__ln" data-ln="600">
-            <span className="px-app__del">- let name = line.split(&apos;:&apos;).next().unwrap();</span>
-            <span className="px-app__add">+ let Some(name) = line.split(&apos;:&apos;).next() else &#123; continue; &#125;;</span>
-          </div>
-          <div className="px-app__ask px-term__ln" data-ln="1100">
-            <span>Run <code>cargo test -p parser</code>?</span>
-            <span className="px-app__btns"><span className="px-app__yes">Allow once</span><span>Allow for this chat</span><span>Deny</span></span>
-          </div>
-          <div className="px-app__step px-app__step--ok px-term__ln" data-ln="450"><b>Bash</b> cargo test -p parser <em>14 passed</em></div>
-          <div className="px-app__reply px-term__ln" data-ln="450">Empty header names are now skipped instead of crashing. All 14 parser tests pass.</div>
-          <div className="px-app__done px-term__ln" data-ln="300">✓ Worked 9s · every step logged · rewindable</div>
-        </div>
-      </div>
-    </figure>
+    <div className={`px-sceneart ${className}`} aria-hidden="true">
+      <canvas className="px-scene" data-scene={scene} />
+      <span className="px-sceneart__ico">
+        <PixelIcon name={icon} size={120} />
+      </span>
+    </div>
   );
 }

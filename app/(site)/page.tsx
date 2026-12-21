@@ -15,7 +15,7 @@ import {
 } from "@/components/site/chrome";
 import { PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
-import { BenchBars, HarnessApp, Kicker, Morph, SectionHead, Terminal, Words } from "@/components/pixel/ui";
+import { BenchBars, Kicker, Morph, SceneArt, SectionHead, Terminal, Words } from "@/components/pixel/ui";
 import { FAQ, HARNESS_FEATURES, MARQUEE, PROOF } from "@/components/pixel/content";
 
 /*
@@ -149,9 +149,7 @@ export default async function Home({ searchParams }: HomeProps) {
             </div>
             <div className="px-duo" data-stagger>
               <article className="px-card px-frame px-prod" data-fx="dissolve" data-tilt="3">
-                <div className="px-prod__art">
-                  <Image src="/art/chip-earth.webp" alt="A pixel-art processor on a sunny desk" fill sizes="(max-width: 860px) 100vw, 580px" />
-                </div>
+                <SceneArt className="px-prod__art" scene="golden" icon="chip" />
                 <div className="px-prod__in">
                   <span className="px-tag">open beta · {RAMINFER_VERSION}</span>
                   <h3 className="px-h3">raminfer</h3>
@@ -168,9 +166,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 <span className="px-card__glare" aria-hidden="true" />
               </article>
               <article className="px-card px-frame px-prod" data-fx="dissolve" data-tilt="3">
-                <div className="px-prod__art">
-                  <Image src="/art/desk-earth.webp" alt="A pixel-art desk with a laptop and a cup of tea by a window" fill sizes="(max-width: 860px) 100vw, 580px" />
-                </div>
+                <SceneArt className="px-prod__art" icon="route" />
                 <div className="px-prod__in">
                   <span className="px-tag px-tag--moss">new · {HARNESS_VERSION}</span>
                   <h3 className="px-h3">ramharness</h3>
@@ -263,18 +259,17 @@ export default async function Home({ searchParams }: HomeProps) {
               />
               <Morph shape="lock,log" tone="sea" />
             </div>
-            <HarnessApp />
             <Terminal
-              className="px-agent__cli"
               title="ramharness"
               meta="PowerShell"
-              label="A terminal running ramharness run with the raminfer provider: it reads a file, edits it, runs the tests and reports 14 passed"
+              label="The commands to start ramharness: with raminfer serving a local model, with a Gemini key, or for one prompt in a script"
               lines={[
-                { kind: "cmd", text: 'ramharness run --provider raminfer "fix the parser test"' },
-                { kind: "tool", name: "Read", text: "src/parse.rs" },
-                { kind: "tool", name: "Edit", text: "src/parse.rs  +1 −1" },
-                { kind: "tool", name: "Bash", text: "cargo test -p parser" },
-                { kind: "ok", text: "✓ 14 passed · session saved, rewindable" },
+                { kind: "out", text: "# local, with raminfer serving a model on 127.0.0.1:8080", dim: true },
+                { kind: "cmd", text: "ramharness chat --provider raminfer" },
+                { kind: "out", text: "# cloud", dim: true },
+                { kind: "cmd", text: "ramharness chat --provider gemini" },
+                { kind: "out", text: "# one prompt, for scripts and CI", dim: true },
+                { kind: "cmd", text: 'ramharness run "list the TODOs in src/" --provider nim --json' },
               ]}
             />
             <div className="px-cards" data-stagger style={{ marginTop: 64 }}>

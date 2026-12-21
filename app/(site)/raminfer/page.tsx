@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { GITHUB, GUIDE, ISSUES, RAMINFER_VERSION, RELEASES } from "@/components/site/chrome";
 import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
-import { BenchBars, Morph, SectionHead, Terminal } from "@/components/pixel/ui";
+import { BenchBars, Morph, SceneArt, SectionHead, Terminal } from "@/components/pixel/ui";
 import { MACHINE, PROOF, RAMINFER_COMMANDS, RAMINFER_FEATURES } from "@/components/pixel/content";
 
 /*
@@ -164,7 +163,7 @@ export default function RaminferPage() {
         <section className="px-section" id="download" aria-labelledby="dl-h">
           <div className="px-wrap px-split">
             <div className="px-card px-frame px-picture" data-fx="dissolve" data-tilt="4">
-              <Image src="/art/chip-earth.webp" alt="A pixel-art processor on a sunny desk" width={1344} height={756} sizes="(max-width: 860px) 100vw, 560px" />
+              <SceneArt scene="golden" icon="bolt" />
               <span className="px-card__glare" aria-hidden="true" />
             </div>
             <div>

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { HARNESS_SETUP, RELEASES } from "@/components/site/chrome";
 import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon, type IconName } from "@/components/pixel/pixel-icon";
-import { Morph, SectionHead } from "@/components/pixel/ui";
+import { Morph, SceneArt, SectionHead } from "@/components/pixel/ui";
 
 export const metadata: Metadata = {
   title: "About",
@@ -69,7 +68,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="px-card px-frame px-picture" data-fx="dissolve" data-tilt="4">
-              <Image src="/art/desk-earth.webp" alt="A pixel-art desk with a laptop and a cup of tea by a sunny window" width={1344} height={756} sizes="(max-width: 860px) 100vw, 560px" />
+              <SceneArt scene="day" icon="people" />
               <span className="px-card__glare" aria-hidden="true" />
             </div>
           </div>
