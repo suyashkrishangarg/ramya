@@ -14,7 +14,8 @@ export const HARNESS_GITHUB = "https://github.com/suyashkrishangarg/ramharness";
 export const HARNESS_RELEASES = `${HARNESS_GITHUB}/releases/latest`;
 export const HARNESS_SETUP = `${HARNESS_GITHUB}/releases/latest/download/ramharness-setup-x64.exe`;
 export const HARNESS_GUIDE = `${HARNESS_GITHUB}/blob/main/docs/guide.md`;
-export const HARNESS_VERSION = "v0.3.0";
+export const HARNESS_VERSION = "v0.3.1";
+export const HARNESS_NOTES = `${HARNESS_GITHUB}/releases/tag/${HARNESS_VERSION}`;
 export const RAMINFER_VERSION = "v0.1.1";
 
 const ARROW =

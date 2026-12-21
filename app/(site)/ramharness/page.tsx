@@ -6,6 +6,7 @@ import {
   HARNESS_GUIDE,
   HARNESS_RELEASES,
   HARNESS_SETUP,
+  HARNESS_NOTES,
   HARNESS_VERSION,
 } from "@/components/site/chrome";
 import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
@@ -35,7 +36,7 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
   {
     icon: "window",
     name: "Desktop app",
-    tag: `new in ${HARNESS_VERSION}`,
+    tag: "Windows",
     items: [
       "Projects and chats, with tool steps and diffs",
       "Approvals, plan mode and undo",
@@ -93,6 +94,9 @@ export default function RamharnessPage() {
           </div>
           <p className="px-hero__note" data-fx="rise">
             <span>Windows 10 and 11 installer · CLI builds on Linux and macOS</span>
+            <a className="px-link" href={HARNESS_NOTES}>
+              What&apos;s new in {HARNESS_VERSION}
+            </a>
           </p>
         </PageHero>
 

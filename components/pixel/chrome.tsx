@@ -41,7 +41,7 @@ export function PixelNav({ current }: { current?: Page }) {
         <Link className="px-announce" href="/ramharness">
           <span className="px-announce__tag">New</span>
           <span>
-            ramharness {HARNESS_VERSION}: desktop app, CLI and VS Code extension, with a one-click Windows installer
+            ramharness {HARNESS_VERSION}: a calm new look for the desktop app, the terminal and VS Code
           </span>
           <span className="px-announce__go" aria-hidden="true">
             →

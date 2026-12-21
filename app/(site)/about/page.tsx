@@ -21,6 +21,7 @@ const PRINCIPLES: { icon: IconName; title: string; body: string }[] = [
 const TIMELINE: { when: string; what: string; body: string; done: boolean }[] = [
   { when: "Dec 2026", what: "raminfer v0.1.1", body: "The engine, in open beta for Windows and Linux.", done: true },
   { when: "Dec 2026", what: "ramharness v0.3.0", body: "The agent harness: desktop app, CLI, VS Code extension and a one-click installer.", done: true },
+  { when: "Dec 2026", what: "ramharness v0.3.1", body: "One calm look across the desktop app, the terminal and VS Code, the same as this site.", done: true },
   { when: "Next", what: "Ramya Flow", body: "Video and animation from a written description. Idea stage.", done: false },
 ];
 

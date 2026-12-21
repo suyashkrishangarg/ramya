@@ -194,6 +194,7 @@ code { font-family: var(--f-m); font-size: 1.18em; color: var(--moss-d); backgro
 .px-hero__text .px-lead { max-width: 560px; }
 .px-hero__note { margin-top: 26px; font-family: var(--f-l); font-size: 10px; letter-spacing: 0.05em; color: var(--ink-2); }
 .px-hero__note span { background: rgba(251, 250, 244, 0.85); padding: 5px 8px; }
+.px-hero__note a { display: inline-block; margin: 6px 0 0 8px; font: inherit; background: rgba(251, 250, 244, 0.85); padding: 5px 8px; }
 .px-hero__side { position: relative; z-index: 2; }
 
 /* floating cards around the home hero */
