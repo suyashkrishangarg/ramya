@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HARNESS_SETUP, RELEASES } from "@/components/site/chrome";
 import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon, type IconName } from "@/components/pixel/pixel-icon";
-import { Morph, SceneArt, SectionHead } from "@/components/pixel/ui";
+import { Morph, SectionHead, Vista } from "@/components/pixel/ui";
 
 export const metadata: Metadata = {
   title: "About",
@@ -68,7 +68,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="px-card px-frame px-picture" data-fx="dissolve" data-tilt="4">
-              <SceneArt scene="day" icon="people" />
+              <Vista scene="dusk" />
               <span className="px-card__glare" aria-hidden="true" />
             </div>
           </div>

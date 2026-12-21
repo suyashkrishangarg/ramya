@@ -592,12 +592,49 @@ details[open] .px-faq__plus::before { transform: rotate(90deg); }
 /* ============ fixes: opaque nav, tags that hug their text, living pictures ============ */
 .px-nav__bar { background: var(--white); }
 .px-card .px-tag, .px-prod__in .px-tag, .px-dl .px-tag { align-self: flex-start; }
-.px-sceneart { position: relative; aspect-ratio: 16 / 10; overflow: hidden; isolation: isolate; background: #a3d3ec; }
-.px-sceneart .px-scene { z-index: 0; }
-.px-sceneart__ico { position: absolute; left: 50%; top: 40%; z-index: 1; translate: -50% -50%; filter: drop-shadow(6px 8px 0 rgba(14, 18, 13, 0.25)); animation: px-bob 2.8s steps(5, end) infinite alternate; transition: scale 0.35s var(--ease); }
-.px-sceneart__ico svg { image-rendering: pixelated; }
-.px-card:hover .px-sceneart__ico { scale: 1.12; }
-.px-prod__art.px-sceneart { aspect-ratio: 16 / 9; }
-.px-picture .px-sceneart { aspect-ratio: 4 / 3; }
+/* vistas: a pixel landscape with something real set into it */
+.px-vista { position: relative; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; isolation: isolate; background: #a3d3ec; }
+.px-vista--dusk { background: #2b2540; }
+.px-vista .px-scene { z-index: 0; }
+.px-vista__in { position: absolute; inset: auto 6% 8% auto; z-index: 1; width: 56%; transition: translate 0.45s var(--ease), rotate 0.45s var(--ease); rotate: -1.5deg; }
+.px-card:hover .px-vista__in, .px-vista:hover .px-vista__in { translate: 0 -6px; rotate: 0deg; }
+.px-vista--golden .px-vista__in { inset: auto auto 10% 7%; width: 56%; rotate: 1.5deg; }
+.px-prod__art.px-vista { aspect-ratio: 16 / 9; }
+.px-picture .px-vista { aspect-ratio: 4 / 3; }
+.px-vwin { background: var(--night); box-shadow: 0 0 0 2px var(--night), 6px 8px 0 rgba(14, 18, 13, 0.35); }
+.px-vwin__bar { display: flex; gap: 10px; align-items: center; padding: 5px 8px; font: 400 8px/1 var(--f-l); color: #8a9384; letter-spacing: 0.06em; }
+.px-vwin__bar .px-dots { gap: 4px; }
+.px-vwin__bar .px-dots i { width: 6px; height: 6px; }
+.px-vwin img { display: block; width: 100%; height: auto; }
+.px-vterm { background: var(--night); color: #e9ecdf; font: 400 clamp(15px, 1.6vw, 20px)/1.25 var(--f-m); padding: 12px 14px; box-shadow: 0 0 0 2px var(--night), 6px 8px 0 rgba(14, 18, 13, 0.3); }
+.px-vterm__p { color: var(--moss-l); }
+.px-vterm__out { color: #9aa593; }
+.px-vterm__out b { color: var(--sky); font-weight: 400; }
+.px-vterm__ok { color: var(--moss-l); }
+
+/* real screenshots, one surface at a time */
+.px-shots { max-width: 1040px; margin: 0 auto; }
+.px-shots__tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+.px-shots__tabs button { font: 400 11px/1 var(--f-l); letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 14px; background: transparent; border: 2px solid var(--line); color: var(--muted); transition: background 0.15s, color 0.15s, border-color 0.15s, translate 0.15s; }
+.px-shots__tabs button:hover { color: var(--ink); border-color: var(--ink); translate: 0 -2px; }
+.px-shots__tabs button.is-on { background: var(--ink); border-color: var(--ink); color: var(--white); box-shadow: 0 3px 0 var(--moss-d); }
+.px-shots__frame { background: var(--night); padding: 8px; box-shadow: 0 0 0 2px var(--ink), var(--drop); }
+.px-shots__frame img { display: block; width: 100%; height: auto; animation: px-shot-in 0.35s steps(4, end); }
+.px-shots__frame.is-tall { max-width: 380px; margin: 0 auto; }
+.px-shots__note { margin-top: 14px; text-align: center; font-size: 14px; color: var(--muted); }
+@keyframes px-shot-in { from { opacity: 0; } }
+.px-dark .px-shots__tabs button { border-color: var(--night-line); color: #9aa593; }
+.px-dark .px-shots__tabs button:hover { color: var(--white); border-color: var(--moss-l); }
+.px-dark .px-shots__tabs button.is-on { background: var(--moss-l); border-color: var(--moss-l); color: var(--ink); box-shadow: 0 3px 0 var(--moss-d); }
+.px-dark .px-shots__note { color: #9aa593; }
+.px-way__shot { margin: -4px -4px 18px; background: var(--night); padding: 5px; box-shadow: 0 0 0 2px var(--ink); aspect-ratio: 16 / 11; overflow: hidden; }
+.px-way__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.px-vterm > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  .px-vista__in, .px-vista--golden .px-vista__in { width: 78%; }
+  .px-vterm { font-size: 14px; line-height: 1.15; padding: 8px 10px; }
+  .px-prod__art.px-vista { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { .px-shots__frame img { animation: none; } .px-vista__in { transition: none; } }
 .px-agent .px-term { max-width: 760px; margin: 0 auto; }
 .px-agent .px-term__screen { min-height: 0; }

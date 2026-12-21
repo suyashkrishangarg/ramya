@@ -11,6 +11,7 @@ import {
 import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
 import { Morph, SectionHead } from "@/components/pixel/ui";
+import { ShotTabs } from "@/components/pixel/shots";
 import { COMPARE, COMPARE_COLS, HARNESS_COMMANDS, HARNESS_FEATURES, LAYERS, PROVIDERS } from "@/components/pixel/content";
 
 /*
@@ -101,6 +102,9 @@ export default function RamharnessPage() {
             <div className="px-head-row">
               <SectionHead kicker="One engine" id="ways-h" title="Three ways" accent="to work with it." lead="The desktop app, the terminal and VS Code all talk to the same engine, with the same sessions." />
               <Morph shape="term" tone="sea" />
+            </div>
+            <div data-fx="rise" style={{ marginBottom: 64 }}>
+              <ShotTabs />
             </div>
             <div className="px-cards" data-stagger>
               {WAYS.map((w) => (

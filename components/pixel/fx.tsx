@@ -171,6 +171,12 @@ export function PixelFX() {
         const g1 = () => (s.gather = true), g0 = () => (s.gather = false);
         gatherers.forEach((b) => { b.addEventListener("pointerenter", g1); b.addEventListener("pointerleave", g0); b.addEventListener("focus", g1); b.addEventListener("blur", g0); });
         offs.push(() => gatherers.forEach((b) => { b.removeEventListener("pointerenter", g1); b.removeEventListener("pointerleave", g0); b.removeEventListener("focus", g1); b.removeEventListener("blur", g0); }));
+        // a card can ask its own scene's fireflies to gather while the pointer is on it
+        const self = cv.closest<HTMLElement>("[data-gather-self]");
+        if (self) {
+          self.addEventListener("pointerenter", g1); self.addEventListener("pointerleave", g0);
+          offs.push(() => { self.removeEventListener("pointerenter", g1); self.removeEventListener("pointerleave", g0); });
+        }
         const pm = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); s.pointer = { x: (e.clientX - r.left) / CELL, y: (e.clientY - r.top) / CELL }; };
         host.addEventListener("pointermove", pm);
         offs.push(() => host.removeEventListener("pointermove", pm));
@@ -226,6 +232,15 @@ export function PixelFX() {
         raf = requestAnimationFrame(loop);
         for (const l of live) if (l.visible) l.draw(t, true);
         leaves?.frame(t);
+        // keep the leaves off real screenshots, so they stay readable
+        if (leaves && leafCv) {
+          const ctx = leafCv.getContext("2d");
+          const k = leafCv.width / window.innerWidth;
+          if (ctx) document.querySelectorAll<HTMLElement>("[data-noleaf]").forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < window.innerHeight) ctx.clearRect(Math.floor(r.left * k), Math.floor(r.top * k), Math.ceil(r.width * k) + 1, Math.ceil(r.height * k) + 1);
+          });
+        }
       };
       // fonts first, so the leaves can spell with the pixel face
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (alive) raf = requestAnimationFrame(loop); });

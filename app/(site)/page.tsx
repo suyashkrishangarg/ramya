@@ -15,7 +15,8 @@ import {
 } from "@/components/site/chrome";
 import { PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
-import { BenchBars, Kicker, Morph, SceneArt, SectionHead, Terminal, Words } from "@/components/pixel/ui";
+import { BenchBars, Kicker, Morph, SectionHead, Vista, VistaTerm, VistaWindow, Words } from "@/components/pixel/ui";
+import { ShotTabs } from "@/components/pixel/shots";
 import { FAQ, HARNESS_FEATURES, MARQUEE, PROOF } from "@/components/pixel/content";
 
 /*
@@ -149,7 +150,16 @@ export default async function Home({ searchParams }: HomeProps) {
             </div>
             <div className="px-duo" data-stagger>
               <article className="px-card px-frame px-prod" data-fx="dissolve" data-tilt="3">
-                <SceneArt className="px-prod__art" scene="golden" icon="chip" />
+                <Vista className="px-prod__art" scene="golden">
+                  <VistaTerm
+                    lines={[
+                      { cmd: "raminfer bench" },
+                      { out: <>Qwen3.5-4B decode <b>14.1 t/s</b></> },
+                      { out: <>Qwen3.5-0.8B decode <b>67.5 t/s</b></> },
+                      { ok: true, out: "✓ on a laptop CPU, no GPU" },
+                    ]}
+                  />
+                </Vista>
                 <div className="px-prod__in">
                   <span className="px-tag">open beta · {RAMINFER_VERSION}</span>
                   <h3 className="px-h3">raminfer</h3>
@@ -166,7 +176,9 @@ export default async function Home({ searchParams }: HomeProps) {
                 <span className="px-card__glare" aria-hidden="true" />
               </article>
               <article className="px-card px-frame px-prod" data-fx="dissolve" data-tilt="3">
-                <SceneArt className="px-prod__art" icon="route" />
+                <Vista className="px-prod__art" scene="dusk">
+                  <VistaWindow src="/shots/desktop-dusk.webp" alt="" title="ramharness" width={1600} height={1012} />
+                </Vista>
                 <div className="px-prod__in">
                   <span className="px-tag px-tag--moss">new · {HARNESS_VERSION}</span>
                   <h3 className="px-h3">ramharness</h3>
@@ -259,19 +271,7 @@ export default async function Home({ searchParams }: HomeProps) {
               />
               <Morph shape="lock,log" tone="sea" />
             </div>
-            <Terminal
-              title="ramharness"
-              meta="PowerShell"
-              label="The commands to start ramharness: with raminfer serving a local model, with a Gemini key, or for one prompt in a script"
-              lines={[
-                { kind: "out", text: "# local, with raminfer serving a model on 127.0.0.1:8080", dim: true },
-                { kind: "cmd", text: "ramharness chat --provider raminfer" },
-                { kind: "out", text: "# cloud", dim: true },
-                { kind: "cmd", text: "ramharness chat --provider gemini" },
-                { kind: "out", text: "# one prompt, for scripts and CI", dim: true },
-                { kind: "cmd", text: 'ramharness run "list the TODOs in src/" --provider nim --json' },
-              ]}
-            />
+            <ShotTabs />
             <div className="px-cards" data-stagger style={{ marginTop: 64 }}>
               {HARNESS_FEATURES.slice(0, 6).map((f) => (
                 <div className="px-card px-frame" key={f.title} data-fx="rise" data-tilt="6">

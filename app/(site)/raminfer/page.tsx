@@ -3,7 +3,7 @@ import Link from "next/link";
 import { GITHUB, GUIDE, ISSUES, RAMINFER_VERSION, RELEASES } from "@/components/site/chrome";
 import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
-import { BenchBars, Morph, SceneArt, SectionHead, Terminal } from "@/components/pixel/ui";
+import { BenchBars, Morph, SectionHead, Terminal, Vista, VistaTerm } from "@/components/pixel/ui";
 import { MACHINE, PROOF, RAMINFER_COMMANDS, RAMINFER_FEATURES } from "@/components/pixel/content";
 
 /*
@@ -163,7 +163,14 @@ export default function RaminferPage() {
         <section className="px-section" id="download" aria-labelledby="dl-h">
           <div className="px-wrap px-split">
             <div className="px-card px-frame px-picture" data-fx="dissolve" data-tilt="4">
-              <SceneArt scene="golden" icon="bolt" />
+              <Vista scene="golden">
+                <VistaTerm
+                  lines={[
+                    { cmd: "raminfer web" },
+                    { out: "Chat open at http://127.0.0.1:8080" },
+                  ]}
+                />
+              </Vista>
               <span className="px-card__glare" aria-hidden="true" />
             </div>
             <div>

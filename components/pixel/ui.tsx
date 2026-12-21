@@ -1,7 +1,6 @@
 /* small building blocks shared by the public pages (styles in app/(site)/pixel.css). */
 import { Fragment, type ReactNode } from "react";
 import { BENCH, MACHINE } from "./content";
-import { PixelIcon, type IconName } from "./pixel-icon";
 
 /** a heading whose words drop in one after another, like blocks landing */
 export function Words({ text, from = 0 }: { text: string; from?: number }) {
@@ -163,13 +162,54 @@ export function BenchBars({ rows = BENCH }: { rows?: typeof BENCH }) {
 }
 
 /** a small living pixel world (the same afternoon as the heroes) with a big pixel icon floating in it */
-export function SceneArt({ scene = "day", icon, className = "" }: { scene?: "day" | "golden"; icon: IconName; className?: string }) {
+/**
+ * A pixel landscape with something real set into it: a product window, a terminal, or nothing at
+ * all when the scene is the point. Dusk scenes gather their fireflies while the pointer is on them.
+ */
+export function Vista({
+  scene = "day",
+  className = "",
+  children,
+  label,
+}: {
+  scene?: "day" | "golden" | "dusk";
+  className?: string;
+  children?: ReactNode;
+  label?: string;
+}) {
   return (
-    <div className={`px-sceneart ${className}`} aria-hidden="true">
-      <canvas className="px-scene" data-scene={scene} />
-      <span className="px-sceneart__ico">
-        <PixelIcon name={icon} size={120} />
-      </span>
+    <figure className={`px-vista px-vista--${scene} ${className}`} data-gather-self={scene === "dusk" ? "" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <canvas className="px-scene" data-scene={scene} aria-hidden="true" />
+      {children ? <div className="px-vista__in">{children}</div> : null}
+    </figure>
+  );
+}
+
+/** a real screenshot in a small window frame, for use inside a Vista */
+export function VistaWindow({ src, alt, title, width, height }: { src: string; alt: string; title: string; width: number; height: number }) {
+  return (
+    <div className="px-vwin">
+      <div className="px-vwin__bar" aria-hidden="true">
+        <span className="px-dots"><i /><i /><i /></span>
+        <span>{title}</span>
+      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
+/** a tiny terminal card for a Vista: real commands and real numbers only */
+export function VistaTerm({ lines }: { lines: { cmd?: string; out?: ReactNode; ok?: boolean }[] }) {
+  return (
+    <div className="px-vterm">
+      {lines.map((l, i) =>
+        l.cmd ? (
+          <div key={i}><span className="px-vterm__p">&gt;</span> {l.cmd}</div>
+        ) : (
+          <div key={i} className={l.ok ? "px-vterm__ok" : "px-vterm__out"}>{l.out}</div>
+        ),
+      )}
     </div>
   );
 }
