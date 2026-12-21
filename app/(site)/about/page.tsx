@@ -23,6 +23,7 @@ const TIMELINE: { when: string; what: string; body: string; done: boolean }[] = 
   { when: "Dec 2026", what: "ramharness v0.3.0", body: "The agent harness: desktop app, CLI, VS Code extension and a one-click installer.", done: true },
   { when: "Dec 2026", what: "ramharness v0.3.1", body: "One calm look across the desktop app, the terminal and VS Code, the same as this site.", done: true },
   { when: "Dec 2026", what: "ramharness v0.3.2", body: "The command line on Linux and macOS, a browser the agent can use, and undo in VS Code.", done: true },
+  { when: "Dec 2026", what: "ramharness v0.3.3", body: "Updates itself: the desktop app, the command line and the VS Code extension each check for a new version.", done: true },
   { when: "Next", what: "Ramya Flow", body: "Video and animation from a written description. Idea stage.", done: false },
 ];
 

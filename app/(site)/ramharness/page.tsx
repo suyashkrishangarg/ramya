@@ -42,6 +42,7 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
       "Approvals, plan mode and undo",
       "Files, changes and tasks beside the chat; Ctrl+K palette",
       "API keys kept in Windows Credential Manager",
+      "Signed updates that wait until no turn is running",
     ],
   },
   {
@@ -53,6 +54,7 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
       "Each tool call as one block, with a red and green diff",
       <><code>run --json</code> streams events for scripts and CI</>,
       "Type while it works to steer; Esc interrupts",
+      <><code>ramharness update</code> installs the newest release, checksum first</>,
     ],
   },
   {
@@ -63,7 +65,7 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
       "A sidebar chat beside your code",
       "Sees the active file and your selection",
       "Edits open in the diff view; undo a turn's changes",
-      <>Install with <code>code --install-extension</code></>,
+      <>Install with <code>code --install-extension</code>; it offers new versions</>,
     ],
   },
 ];

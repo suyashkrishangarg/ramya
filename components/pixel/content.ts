@@ -2,7 +2,7 @@
   the words and figures of the public site. Every number comes from the raminfer README (measured
   back to back on an i5-13420H laptop: 4 performance + 4 efficiency cores, 16 GiB of DDR5-4800, an
   NVMe SSD and no graphics card beyond the built-in Intel UHD) or from the ramharness README and its
-  v0.3.0, v0.3.1 and v0.3.2 releases. Change a figure only together with its source.
+  v0.3.0 to v0.3.3 releases. Change a figure only together with its source.
 */
 import type { IconName } from "./pixel-icon";
 
