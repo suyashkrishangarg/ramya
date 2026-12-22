@@ -41,7 +41,7 @@ export function PixelNav({ current }: { current?: Page }) {
         <Link className="px-announce" href="/ramharness">
           <span className="px-announce__tag">New</span>
           <span>
-            ramharness {HARNESS_VERSION}: use the ChatGPT Plus or Pro plan you already have
+            ramharness {HARNESS_VERSION}: a clearer model picker and a page for plugins
           </span>
           <span className="px-announce__go" aria-hidden="true">
             →
