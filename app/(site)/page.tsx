@@ -266,7 +266,7 @@ export default async function Home({ searchParams }: HomeProps) {
             <ol className="px-steps" data-stagger>
               {[
                 { lv: "Step 1", icon: "window" as const, t: "Install", b: "Run the ramharness installer: the desktop app and the ramharness command, no admin rights.", c: "ramharness-setup-x64.exe" },
-                { lv: "Step 2", icon: "chip" as const, t: "Pick a model", b: "Serve one at home with raminfer or Ollama, or add a key for NIM, Gemini, OpenAI or OpenRouter.", c: "raminfer serve" },
+                { lv: "Step 2", icon: "chip" as const, t: "Pick a model", b: "Serve one at home with raminfer or Ollama, sign in with a ChatGPT plan, or add a key for NIM, Gemini, OpenAI or OpenRouter.", c: "raminfer serve" },
                 { lv: "Step 3", icon: "term" as const, t: "Put it to work", b: "Ask for a change and approve what it wants to run. Every step is logged, and any of it can be rewound.", c: "ramharness chat" },
               ].map((s) => (
                 <li className="px-card px-frame px-step" key={s.t} data-fx="dissolve">

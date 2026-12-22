@@ -46,6 +46,7 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
       "Approvals, plan mode and undo",
       "Files, changes and tasks beside the chat; Ctrl+K palette",
       "Every model from every provider in one searchable window",
+      "Your ChatGPT Plus or Pro plan, with no key",
       "Your own providers; keys stay in your system's own key store",
       "Signed updates that wait until no turn is running",
     ],
@@ -426,6 +427,10 @@ ramharness chat --provider raminfer
 # Cloud
 $env:GEMINI_API_KEY = "..."
 ramharness chat --provider gemini
+
+# Your ChatGPT plan (Plus or Pro)
+ramharness chatgpt login
+ramharness chat --provider chatgpt
 
 # One prompt, for scripts and CI
 ramharness run "list the TODOs in src/" --provider nim --json`}</pre>

@@ -2,7 +2,7 @@
   the words and figures of the public site. Every number comes from the raminfer README (measured
   back to back on an i5-13420H laptop: 4 performance + 4 efficiency cores, 16 GiB of DDR5-4800, an
   NVMe SSD and no graphics card beyond the built-in Intel UHD) or from the ramharness README and its
-  v0.3.0 to v0.4.1 releases. Change a figure only together with its source.
+  v0.3.0 to v0.4.2 releases. Change a figure only together with its source.
 */
 import type { IconName } from "./pixel-icon";
 
@@ -70,6 +70,7 @@ export const PROVIDERS: { id: string; key: string; model: string; local?: boolea
   { id: "ollama", key: "none", model: "qwen3.5:4b", local: true },
   { id: "nim", key: "NVIDIA_API_KEY", model: "nemotron-3.5-super-vl-120b-a12b" },
   { id: "gemini", key: "GEMINI_API_KEY", model: "gemini-3.5-flash-lite" },
+  { id: "chatgpt", key: "sign in, Plus or Pro", model: "the plan's models" },
   { id: "openai", key: "OPENAI_API_KEY", model: "gpt-5.5" },
   { id: "openrouter", key: "OPENROUTER_API_KEY", model: "openrouter/auto" },
   { id: "compatible", key: "RAMHARNESS_COMPATIBLE_API_KEY", model: "any OpenAI-compatible API" },
@@ -104,12 +105,13 @@ export const LAYERS: { name: string; body: string; tone: "moss" | "sea" | "sky" 
 ];
 
 export const FAQ: [string, string][] = [
-  ["Are the betas free?", "Yes. raminfer and ramharness are free to download and run, and both are open source. raminfer needs no account; ramharness needs a local model or your own API key for a cloud one."],
+  ["Are the betas free?", "Yes. raminfer and ramharness are free to download and run, and both are open source. raminfer needs no account; ramharness needs a local model, a ChatGPT Plus or Pro plan, or your own API key for a cloud one."],
   ["Will raminfer run on my computer?", "Windows 10 or 11, or Linux, on a 64-bit Intel or AMD processor with AVX2. No graphics card is needed; Vulkan and NVIDIA GPUs are used when present. Macs are not supported yet."],
   ["Does anything I type go online?", "With raminfer, no: the model runs on your processor. With ramharness, only the steps you send to a cloud provider leave your machine, and commands have no network until you allow it."],
   ["Which systems does ramharness support?", "Windows 10 and 11 (x64), macOS 13 or newer (Apple silicon and Intel), and Linux (x64 and arm64). Each has an installer with the desktop app and the ramharness command: an exe, a pkg, and a deb or rpm. An AppImage has the app alone."],
   ["Windows warned me about the installer.", "The ramharness installer is not code-signed yet, so SmartScreen may ask. Choose More info, then Run anyway. It installs for your user only, without admin rights. Smart App Control, where it is on, blocks unsigned apps and has no Run anyway."],
   ["My Mac says it cannot check the installer.", "Apple has not checked ramharness yet. Open the installer once, then go to System Settings, Privacy & Security, and choose Open Anyway. Installing with install.sh --app avoids the question."],
+  ["Can I use my ChatGPT plan in ramharness?", "Yes, with ChatGPT Plus or Pro. Choose Continue with ChatGPT in Settings, Providers, or run ramharness chatgpt login. Chats then use the plan's included usage, which you can limit in ChatGPT's settings. It is a preview at OpenAI and may change. For Claude and Gemini models, add an API key."],
   ["How do I report a bug?", "Open an issue on the project's GitHub with the command you ran. For raminfer add what raminfer probe prints; for ramharness, what ramharness doctor prints."],
 ];
 

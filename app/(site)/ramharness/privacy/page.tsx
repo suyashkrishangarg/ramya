@@ -20,7 +20,7 @@ const PARTS: { title: string; body: string }[] = [
   },
   {
     title: "What stays on your computer",
-    body: "Chats, the agent's notes and settings are files in the .ramharness folder of your home folder. Files you add to a chat are copied into a .ramharness-files folder where that chat works. Deleting a chat, or these folders, removes them. The desktop app keeps API keys in your system's own key store, and Settings removes them.",
+    body: "Chats, the agent's notes and settings are files in the .ramharness folder of your home folder. Files you add to a chat are copied into a .ramharness-files folder where that chat works. Deleting a chat, or these folders, removes them. The desktop app keeps API keys in your system's own key store, and Settings removes them. If you use your ChatGPT plan, its sign-in is kept in the .ramharness folder, in a file only your user account can read. Signing out deletes the sign-in and ends it at OpenAI; the account's email address stays in the file for next time.",
   },
   {
     title: "Other addresses it contacts",
