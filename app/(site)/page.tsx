@@ -304,7 +304,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 <a className="px-btn" href={HARNESS_SETUP} style={{ justifySelf: "start" }}>
                   Download for Windows
                 </a>
-                <p className="px-small">Windows 10 and 11, x64. The desktop app plus the ramharness command on your PATH, for your user only, and it sets up Node.js and trail. Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway. <a href={HARNESS_SIGNING}>Code signing policy</a>.</p>
+                <p className="px-small">Windows 10 and 11, x64. The desktop app plus the ramharness command on your PATH, for your user only, and it sets up Node.js and trail. Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway. We are applying to the SignPath Foundation for free code signing: <a href={HARNESS_SIGNING}>code signing policy</a>.</p>
                 <p className="px-dl__label">Mac, macOS 13 or newer</p>
                 <p className="px-small">
                   The installer for <a href={HARNESS_MAC_ARM}>Apple silicon</a> or <a href={HARNESS_MAC_INTEL}>Intel</a>. Apple has not checked it yet: open it once, then choose Open Anyway in System Settings, Privacy &amp; Security.

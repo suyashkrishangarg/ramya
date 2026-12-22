@@ -358,7 +358,7 @@ export default function RamharnessPage() {
                   ramharness-setup-x64.exe
                 </a>
                 <p className="px-small">
-                  Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway. See the <a href={HARNESS_SIGNING}>code signing policy</a>. This does the same from PowerShell and checks the file for you:
+                  Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway. We are applying to the SignPath Foundation for free code signing: <a href={HARNESS_SIGNING}>code signing policy</a>. This does the same from PowerShell and checks the file for you:
                 </p>
                 <div className="px-code">
                   <pre id="inst-win">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.ps1 --dir $env:TEMP --clobber
