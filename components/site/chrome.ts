@@ -16,6 +16,7 @@ export const HARNESS_SETUP = `${HARNESS_GITHUB}/releases/latest/download/ramharn
 export const HARNESS_MAC_ARM = `${HARNESS_GITHUB}/releases/latest/download/ramharness-macos-arm64.dmg`;
 export const HARNESS_MAC_INTEL = `${HARNESS_GITHUB}/releases/latest/download/ramharness-macos-x64.dmg`;
 export const HARNESS_GUIDE = `${HARNESS_GITHUB}/blob/main/docs/guide.md`;
+export const HARNESS_SIGNING = `${HARNESS_GITHUB}/blob/main/docs/code-signing-policy.md`;
 export const HARNESS_VERSION = "v0.4.1";
 export const HARNESS_NOTES = `${HARNESS_GITHUB}/releases/tag/${HARNESS_VERSION}`;
 export const RAMINFER_VERSION = "v0.1.1";

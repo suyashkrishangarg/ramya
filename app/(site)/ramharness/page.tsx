@@ -8,6 +8,7 @@ import {
   HARNESS_MAC_ARM,
   HARNESS_MAC_INTEL,
   HARNESS_SETUP,
+  HARNESS_SIGNING,
   HARNESS_NOTES,
   HARNESS_VERSION,
 } from "@/components/site/chrome";
@@ -355,7 +356,16 @@ export default function RamharnessPage() {
                 <a className="px-btn px-btn--moss" href={HARNESS_SETUP}>
                   ramharness-setup-x64.exe
                 </a>
-                <p className="px-small">Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway.</p>
+                <p className="px-small">
+                  Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway. See the <a href={HARNESS_SIGNING}>code signing policy</a>. This does the same from PowerShell and checks the file for you:
+                </p>
+                <div className="px-code">
+                  <pre id="inst-win">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.ps1 --dir $env:TEMP --clobber
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\install.ps1" -App`}</pre>
+                  <button className="px-copy" type="button" data-copy="inst-win">
+                    Copy
+                  </button>
+                </div>
                 <p>On a Mac with macOS 13 or newer, this installs the app and the command:</p>
                 <div className="px-code">
                   <pre id="inst-mac">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh --app`}</pre>

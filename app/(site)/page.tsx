@@ -10,6 +10,7 @@ import {
   HARNESS_MAC_ARM,
   HARNESS_MAC_INTEL,
   HARNESS_SETUP,
+  HARNESS_SIGNING,
   HARNESS_VERSION,
   RAMINFER_VERSION,
   RELEASES,
@@ -302,7 +303,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 <a className="px-btn" href={HARNESS_SETUP} style={{ justifySelf: "start" }}>
                   Download for Windows
                 </a>
-                <p className="px-small">Windows 10 and 11, x64. The desktop app plus the ramharness command on your PATH, for your user only, and it sets up Node.js, trail and the ego lite browser (ego lite asks for administrator approval once). Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway.</p>
+                <p className="px-small">Windows 10 and 11, x64. The desktop app plus the ramharness command on your PATH, for your user only, and it sets up Node.js, trail and the ego lite browser (ego lite asks for administrator approval once). Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway. <a href={HARNESS_SIGNING}>Code signing policy</a>.</p>
                 <p className="px-dl__label">Mac, macOS 13 or newer: the app and the CLI</p>
                 <div className="px-code">
                   <pre id="mac-install">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh --app`}</pre>
