@@ -9,6 +9,7 @@ import {
   HARNESS_MAC_INTEL,
   HARNESS_SETUP,
   HARNESS_SIGNING,
+  harnessLinux,
   HARNESS_NOTES,
   HARNESS_VERSION,
 } from "@/components/site/chrome";
@@ -26,7 +27,7 @@ import { COMPARE, COMPARE_COLS, HARNESS_COMMANDS, HARNESS_FEATURES, LAYERS, PROV
 export const metadata: Metadata = {
   title: "ramharness: an open agent harness for any model",
   description:
-    "An open agent harness for coding and knowledge work: any model, local or cloud, in a sandbox, with a session log you can replay. Desktop app, CLI and VS Code extension, free for Windows and macOS, with the CLI on Linux.",
+    "An open agent harness for coding and knowledge work: any model, local or cloud, in a sandbox, with a session log you can replay. Desktop app, CLI and VS Code extension, free for Windows, macOS and Linux.",
   alternates: { canonical: "/ramharness" },
   openGraph: {
     title: "ramharness: an open agent harness for any model",
@@ -39,7 +40,7 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
   {
     icon: "window",
     name: "Desktop app",
-    tag: "Windows and macOS",
+    tag: "Windows, macOS, Linux",
     items: [
       "Projects and chats, with tool steps and diffs",
       "Approvals, plan mode and undo",
@@ -85,7 +86,7 @@ export default function RamharnessPage() {
           accent="for any model."
           lead={
             <>
-              For coding and knowledge work. <b>Any model, local or cloud, in a sandbox, with a session log you can replay.</b> Desktop app, CLI and VS Code extension, for Windows and macOS, and the CLI on Linux.
+              For coding and knowledge work. <b>Any model, local or cloud, in a sandbox, with a session log you can replay.</b> Desktop app, CLI and VS Code extension, for Windows, macOS and Linux.
             </>
           }
           morph="lock,log,route"
@@ -99,7 +100,7 @@ export default function RamharnessPage() {
             </a>
           </div>
           <p className="px-hero__note" data-fx="rise">
-            <span>Also for <a className="px-link" href="#install">macOS 13 or newer</a> · CLI for Linux</span>
+            <span>Also for <a className="px-link" href="#install">macOS and Linux</a></span>
             <a className="px-link" href={HARNESS_NOTES}>
               What&apos;s new in {HARNESS_VERSION}
             </a>
@@ -366,16 +367,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\install.ps1" -Ap
                     Copy
                   </button>
                 </div>
-                <p>On a Mac with macOS 13 or newer, this installs the app and the command:</p>
+                <p>
+                  On a Mac with macOS 13 or newer, open the installer for <a href={HARNESS_MAC_ARM}>Apple silicon</a> or <a href={HARNESS_MAC_INTEL}>Intel</a>. It brings the app and the command.
+                </p>
+                <p className="px-small">Apple has not checked it yet: open it once, then choose Open Anyway in System Settings, Privacy &amp; Security.</p>
+                <p>On Linux, install the package for your system. It brings the app, the command and the sandbox&apos;s Bubblewrap.</p>
+                <p className="px-small">
+                  Ubuntu and Debian: <a href={harnessLinux("x64", "deb")}>.deb for x64</a> or <a href={harnessLinux("arm64", "deb")}>arm64</a>. Fedora: <a href={harnessLinux("x64", "rpm")}>.rpm for x64</a> or <a href={harnessLinux("arm64", "rpm")}>arm64</a>. Others: AppImage for <a href={harnessLinux("x64", "AppImage")}>x64</a> or <a href={harnessLinux("arm64", "AppImage")}>arm64</a>, the app alone.
+                </p>
+                <p>Or from a terminal, on a Mac or Linux:</p>
                 <div className="px-code">
                   <pre id="inst-mac">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh --app`}</pre>
                   <button className="px-copy" type="button" data-copy="inst-mac">
                     Copy
                   </button>
                 </div>
-                <p className="px-small">
-                  Or download the app for <a href={HARNESS_MAC_ARM}>Apple silicon</a> or <a href={HARNESS_MAC_INTEL}>Intel</a>, open it once, then choose Open Anyway in System Settings, Privacy &amp; Security.
-                </p>
               </div>
               <div className="px-tabs__panel px-frame px-frame--dark" data-tab="b">
                 <p>For servers and CI. The script checks the download&apos;s SHA-256 and puts ramharness on your PATH. On Windows:</p>

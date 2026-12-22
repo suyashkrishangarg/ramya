@@ -11,6 +11,7 @@ import {
   HARNESS_MAC_INTEL,
   HARNESS_SETUP,
   HARNESS_SIGNING,
+  harnessLinux,
   HARNESS_VERSION,
   RAMINFER_VERSION,
   RELEASES,
@@ -297,35 +298,33 @@ export default async function Home({ searchParams }: HomeProps) {
                   <PixelIcon name="window" size={44} />
                   <div>
                     <h3 className="px-h3">ramharness</h3>
-                    <p className="px-small">{HARNESS_VERSION} · app and CLI for Windows and macOS · CLI for Linux</p>
+                    <p className="px-small">{HARNESS_VERSION} · Windows, macOS and Linux</p>
                   </div>
                 </div>
                 <a className="px-btn" href={HARNESS_SETUP} style={{ justifySelf: "start" }}>
                   Download for Windows
                 </a>
                 <p className="px-small">Windows 10 and 11, x64. The desktop app plus the ramharness command on your PATH, for your user only, and it sets up Node.js, trail and the ego lite browser (ego lite asks for administrator approval once). Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway. <a href={HARNESS_SIGNING}>Code signing policy</a>.</p>
-                <p className="px-dl__label">Mac, macOS 13 or newer: the app and the CLI</p>
+                <p className="px-dl__label">Mac, macOS 13 or newer</p>
+                <p className="px-small">
+                  The installer for <a href={HARNESS_MAC_ARM}>Apple silicon</a> or <a href={HARNESS_MAC_INTEL}>Intel</a>. Apple has not checked it yet: open it once, then choose Open Anyway in System Settings, Privacy &amp; Security.
+                </p>
+                <p className="px-dl__label">Linux</p>
+                <p className="px-small">
+                  Ubuntu and Debian: <a href={harnessLinux("x64", "deb")}>.deb for x64</a> or <a href={harnessLinux("arm64", "deb")}>arm64</a>. Fedora: <a href={harnessLinux("x64", "rpm")}>.rpm for x64</a> or <a href={harnessLinux("arm64", "rpm")}>arm64</a>. Others: AppImage for <a href={harnessLinux("x64", "AppImage")}>x64</a> or <a href={harnessLinux("arm64", "AppImage")}>arm64</a>, the app alone.
+                </p>
+                <p className="px-dl__label">Mac or Linux, from a terminal (without --app: the CLI only)</p>
                 <div className="px-code">
-                  <pre id="mac-install">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh --app`}</pre>
-                  <button className="px-copy" type="button" data-copy="mac-install">
+                  <pre id="app-install">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh --app`}</pre>
+                  <button className="px-copy" type="button" data-copy="app-install">
                     Copy
                   </button>
                 </div>
-                <p className="px-small">
-                  Or download the app for <a href={HARNESS_MAC_ARM}>Apple silicon</a> or <a href={HARNESS_MAC_INTEL}>Intel</a>. Apple has not checked it yet: open it once, then choose Open Anyway in System Settings, Privacy &amp; Security.
-                </p>
                 <p className="px-dl__label">Windows, CLI only</p>
                 <div className="px-code">
                   <pre id="cli-install">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.ps1 --dir $env:TEMP --clobber
 powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\install.ps1"`}</pre>
                   <button className="px-copy" type="button" data-copy="cli-install">
-                    Copy
-                  </button>
-                </div>
-                <p className="px-dl__label">Linux and macOS, CLI only</p>
-                <div className="px-code">
-                  <pre id="unix-install">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh`}</pre>
-                  <button className="px-copy" type="button" data-copy="unix-install">
                     Copy
                   </button>
                 </div>

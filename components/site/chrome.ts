@@ -13,8 +13,10 @@ export const EMAIL = "mailto:ramya.ai.official@gmail.com";
 export const HARNESS_GITHUB = "https://github.com/suyashkrishangarg/ramharness";
 export const HARNESS_RELEASES = `${HARNESS_GITHUB}/releases/latest`;
 export const HARNESS_SETUP = `${HARNESS_GITHUB}/releases/latest/download/ramharness-setup-x64.exe`;
-export const HARNESS_MAC_ARM = `${HARNESS_GITHUB}/releases/latest/download/ramharness-macos-arm64.dmg`;
-export const HARNESS_MAC_INTEL = `${HARNESS_GITHUB}/releases/latest/download/ramharness-macos-x64.dmg`;
+export const HARNESS_MAC_ARM = `${HARNESS_GITHUB}/releases/latest/download/ramharness-macos-arm64.pkg`;
+export const HARNESS_MAC_INTEL = `${HARNESS_GITHUB}/releases/latest/download/ramharness-macos-x64.pkg`;
+/** kind: deb, rpm or AppImage */
+export const harnessLinux = (arch: "x64" | "arm64", kind: string) => `${HARNESS_GITHUB}/releases/latest/download/ramharness-linux-${arch}.${kind}`;
 export const HARNESS_GUIDE = `${HARNESS_GITHUB}/blob/main/docs/guide.md`;
 export const HARNESS_SIGNING = `${HARNESS_GITHUB}/blob/main/docs/code-signing-policy.md`;
 export const HARNESS_VERSION = "v0.4.1";
