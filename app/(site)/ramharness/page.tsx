@@ -148,7 +148,7 @@ export default function RamharnessPage() {
                 id="feat-h"
                 title="The full agent"
                 accent="tool kit."
-                lead="Plus git worktrees, background commands with live output, scheduled prompts, web fetch and search, a browser on your own computer (ego lite), images, computer use, language servers, and document skills for Word, Excel, PowerPoint and PDF."
+                lead="Plus git worktrees, background commands with live output, scheduled prompts, web fetch and search, images, computer use on Windows, Mac and Linux (X11), language servers, and document skills for Word, Excel, PowerPoint and PDF."
               />
               <Morph shape="heart" tone="moss" />
             </div>
@@ -172,9 +172,9 @@ export default function RamharnessPage() {
                 tone="light"
                 kicker="Safe by default"
                 id="safety-h"
-                title="Every command runs"
+                title="Commands run"
                 accent="in a sandbox."
-                lead="The operating system enforces it, on Windows 11 too. Windows 10 has no sandbox yet. The network is off until you allow it, and permissions use Claude Code's rule syntax."
+                lead="The operating system enforces it, on Windows 11 too. Windows 10 has no sandbox yet. The network is off until you allow it, and permissions use Claude Code's rule syntax. Full access turns the sandbox off, for the chats where you choose it."
               />
               <ul className="px-feats" data-stagger>
                 {[
@@ -211,7 +211,7 @@ export default function RamharnessPage() {
               <div className="px-perm__lvl px-perm__lvl--danger">
                 <PixelIcon name="bolt" size={26} />
                 <span>
-                  <b>danger-full-access</b>only when you mean it
+                  <b>danger-full-access</b>no sandbox, only when you mean it
                 </span>
               </div>
               <div className="px-perm__net">
@@ -352,7 +352,7 @@ export default function RamharnessPage() {
               </div>
               <div className="px-tabs__panel px-frame px-frame--dark" data-tab="a">
                 <p>
-                  On Windows 10 or 11, download and run the installer. It installs for your user only into <code>%LOCALAPPDATA%\ramharness</code>, adds a Start menu entry and puts <code>ramharness</code> on your PATH. Then it sets up Node.js, trail and the ego lite browser; ego lite asks for administrator approval once. Uninstall from Settings → Apps.
+                  On Windows 10 or 11, download and run the installer. It installs for your user only into <code>%LOCALAPPDATA%\ramharness</code>, adds a Start menu entry and puts <code>ramharness</code> on your PATH. Then it sets up Node.js and trail. Uninstall from Settings → Apps.
                 </p>
                 <a className="px-btn px-btn--moss" href={HARNESS_SETUP}>
                   ramharness-setup-x64.exe

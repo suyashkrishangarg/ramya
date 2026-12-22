@@ -28,7 +28,7 @@ const PARTS: { title: string; body: string }[] = [
   },
   {
     title: "Tools installed beside it",
-    body: "The Windows installer and install.sh also set up trail and the ego lite browser, which other people make and which have their own policies. The install scripts leave them out with --no-deps, or -NoDependencies on Windows.",
+    body: "The Windows installer and install.sh also set up trail, which other people make and which has its own policies. The install scripts leave it out with --no-deps, or -NoDependencies on Windows.",
   },
 ];
 
