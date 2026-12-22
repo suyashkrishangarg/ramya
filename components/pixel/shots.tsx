@@ -34,9 +34,9 @@ export const HARNESS_SHOTS: Shot[] = [
     key: "vscode",
     label: "VS Code",
     src: "/shots/vscode.webp",
-    alt: "The ramharness sidebar in VS Code: the request, a tick or a cross for each tool call, the test output and the answer",
+    alt: "The ramharness sidebar in VS Code: the request, a tick or a cross for each tool call, the test output and the formatted answer",
     w: 760,
-    h: 1440,
+    h: 1600,
     tall: true,
   },
 ];

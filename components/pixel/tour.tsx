@@ -45,7 +45,7 @@ const STOPS: { shot: keyof typeof SHOTS; icon: IconName; title: string; body: st
     icon: "route",
     title: "Every model in one window.",
     body: "Search across your providers, star the ones you like, and set how hard a model thinks, from off to max.",
-    points: ["NVIDIA, Gemini, OpenAI, OpenRouter, raminfer and Ollama", "Add your own OpenAI-compatible server", "Keys stay in Windows Credential Manager"],
+    points: ["NVIDIA, Gemini, OpenAI, OpenRouter, raminfer and Ollama", "Add your own OpenAI-compatible server", "Keys stay in your system's own key store"],
   },
   {
     shot: "artifact",

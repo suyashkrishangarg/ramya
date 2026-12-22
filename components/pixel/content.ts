@@ -2,7 +2,7 @@
   the words and figures of the public site. Every number comes from the raminfer README (measured
   back to back on an i5-13420H laptop: 4 performance + 4 efficiency cores, 16 GiB of DDR5-4800, an
   NVMe SSD and no graphics card beyond the built-in Intel UHD) or from the ramharness README and its
-  v0.3.0 to v0.4.0 releases. Change a figure only together with its source.
+  v0.3.0 to v0.4.1 releases. Change a figure only together with its source.
 */
 import type { IconName } from "./pixel-icon";
 
@@ -107,8 +107,9 @@ export const FAQ: [string, string][] = [
   ["Are the betas free?", "Yes. raminfer and ramharness are free to download and run, and both are open source. raminfer needs no account; ramharness needs a local model or your own API key for a cloud one."],
   ["Will raminfer run on my computer?", "Windows 10 or 11, or Linux, on a 64-bit Intel or AMD processor with AVX2. No graphics card is needed; Vulkan and NVIDIA GPUs are used when present. Macs are not supported yet."],
   ["Does anything I type go online?", "With raminfer, no: the model runs on your processor. With ramharness, only the steps you send to a cloud provider leave your machine, and commands have no network until you allow it."],
-  ["Which systems does ramharness support?", "The one-click installer is for Windows 10 and 11 (x64) and gives you the desktop app and the ramharness command. On Linux and macOS (x64 and arm64), install.sh from the release installs the CLI."],
-  ["Windows warned me about the installer.", "The ramharness installer is not code-signed yet, so SmartScreen may ask. Choose More info, then Run anyway. It installs for your user only, without admin rights."],
+  ["Which systems does ramharness support?", "The one-click installer is for Windows 10 and 11 (x64) and gives you the desktop app and the ramharness command. On a Mac with macOS 13 or newer (Apple silicon or Intel), install.sh --app installs both, or download the app by itself. On Linux (x64 and arm64), install.sh installs the CLI."],
+  ["Windows warned me about the installer.", "The ramharness installer is not code-signed yet, so SmartScreen may ask. Choose More info, then Run anyway. It installs for your user only, without admin rights. Smart App Control, where it is on, blocks unsigned apps and has no Run anyway."],
+  ["My Mac says it cannot check the app.", "Apple has not checked ramharness yet. Open the app once, then go to System Settings, Privacy & Security, and choose Open Anyway. Installing with install.sh --app avoids the question."],
   ["How do I report a bug?", "Open an issue on the project's GitHub with the command you ran. For raminfer add what raminfer probe prints; for ramharness, what ramharness doctor prints."],
 ];
 

@@ -5,6 +5,8 @@ import {
   HARNESS_GITHUB,
   HARNESS_GUIDE,
   HARNESS_RELEASES,
+  HARNESS_MAC_ARM,
+  HARNESS_MAC_INTEL,
   HARNESS_SETUP,
   HARNESS_NOTES,
   HARNESS_VERSION,
@@ -23,7 +25,7 @@ import { COMPARE, COMPARE_COLS, HARNESS_COMMANDS, HARNESS_FEATURES, LAYERS, PROV
 export const metadata: Metadata = {
   title: "ramharness: an open agent harness for any model",
   description:
-    "An open agent harness for coding and knowledge work: any model, local or cloud, in a sandbox, with a session log you can replay. Desktop app, CLI and VS Code extension, free for Windows, with the CLI on Linux and macOS.",
+    "An open agent harness for coding and knowledge work: any model, local or cloud, in a sandbox, with a session log you can replay. Desktop app, CLI and VS Code extension, free for Windows and macOS, with the CLI on Linux.",
   alternates: { canonical: "/ramharness" },
   openGraph: {
     title: "ramharness: an open agent harness for any model",
@@ -36,13 +38,13 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
   {
     icon: "window",
     name: "Desktop app",
-    tag: "Windows",
+    tag: "Windows and macOS",
     items: [
       "Projects and chats, with tool steps and diffs",
       "Approvals, plan mode and undo",
       "Files, changes and tasks beside the chat; Ctrl+K palette",
       "Every model from every provider in one searchable window",
-      "Your own providers; keys stay in Windows Credential Manager",
+      "Your own providers; keys stay in your system's own key store",
       "Signed updates that wait until no turn is running",
     ],
   },
@@ -82,7 +84,7 @@ export default function RamharnessPage() {
           accent="for any model."
           lead={
             <>
-              For coding and knowledge work. <b>Any model, local or cloud, in a sandbox, with a session log you can replay.</b> Desktop app, CLI and VS Code extension, from one Windows installer, and the CLI on Linux and macOS.
+              For coding and knowledge work. <b>Any model, local or cloud, in a sandbox, with a session log you can replay.</b> Desktop app, CLI and VS Code extension, for Windows and macOS, and the CLI on Linux.
             </>
           }
           morph="lock,log,route"
@@ -96,7 +98,7 @@ export default function RamharnessPage() {
             </a>
           </div>
           <p className="px-hero__note" data-fx="rise">
-            <span>Windows 10 and 11 installer · CLI for Linux and macOS, x64 and arm64</span>
+            <span>Also for <a className="px-link" href="#install">macOS 13 or newer</a> · CLI for Linux</span>
             <a className="px-link" href={HARNESS_NOTES}>
               What&apos;s new in {HARNESS_VERSION}
             </a>
@@ -348,12 +350,22 @@ export default function RamharnessPage() {
               </div>
               <div className="px-tabs__panel px-frame px-frame--dark" data-tab="a">
                 <p>
-                  Download and run the installer. It installs for your user only into <code>%LOCALAPPDATA%\ramharness</code>, adds a Start menu entry and puts <code>ramharness</code> on your PATH. Then it sets up Node.js, trail and the ego lite browser; ego lite asks for administrator approval once. Uninstall from Settings → Apps.
+                  On Windows 10 or 11, download and run the installer. It installs for your user only into <code>%LOCALAPPDATA%\ramharness</code>, adds a Start menu entry and puts <code>ramharness</code> on your PATH. Then it sets up Node.js, trail and the ego lite browser; ego lite asks for administrator approval once. Uninstall from Settings → Apps.
                 </p>
                 <a className="px-btn px-btn--moss" href={HARNESS_SETUP}>
                   ramharness-setup-x64.exe
                 </a>
                 <p className="px-small">Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway.</p>
+                <p>On a Mac with macOS 13 or newer, this installs the app and the command:</p>
+                <div className="px-code">
+                  <pre id="inst-mac">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh --app`}</pre>
+                  <button className="px-copy" type="button" data-copy="inst-mac">
+                    Copy
+                  </button>
+                </div>
+                <p className="px-small">
+                  Or download the app for <a href={HARNESS_MAC_ARM}>Apple silicon</a> or <a href={HARNESS_MAC_INTEL}>Intel</a>, open it once, then choose Open Anyway in System Settings, Privacy &amp; Security.
+                </p>
               </div>
               <div className="px-tabs__panel px-frame px-frame--dark" data-tab="b">
                 <p>For servers and CI. The script checks the download&apos;s SHA-256 and puts ramharness on your PATH. On Windows:</p>
