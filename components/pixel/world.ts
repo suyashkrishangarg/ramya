@@ -150,23 +150,25 @@ export class DayScene {
       n.fillStyle = "#74aa51";
       n.fillRect(0, y, W, 1);
     }
-    const px = Math.round(W * 0.95), top = Math.round(H * 0.14), qx = Math.round(W * 0.53), qt = Math.round(H * 0.36);
-    const wire = (x0: number, y0: number, x1: number, y1: number, sag: number) => {
-      n.fillStyle = "#4b5754";
-      for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) {
-        const t = (x - x0) / (x1 - x0);
-        n.fillRect(x, Math.round(y0 + (y1 - y0) * t + sag * 4 * t * (1 - t)), 1, 1);
-      }
-    };
-    wire(px - 5, top + 2, qx - 3, qt + 1, 6);
-    wire(px + 5, top + 2, qx + 3, qt + 1, 6);
-    wire(px - 3, top + 6, qx, qt + 4, 7);
-    n.fillStyle = "#3e4a47";
-    n.fillRect(px - 1, top, 2, hz + 6 - top);
-    n.fillRect(px - 6, top + 2, 12, 1);
-    n.fillRect(px - 4, top + 6, 8, 1);
-    n.fillRect(qx, qt, 1, hz - qt);
-    n.fillRect(qx - 3, qt + 1, 7, 1);
+    if (this.el.dataset.wires !== "off") {
+      const px = Math.round(W * 0.95), top = Math.round(H * 0.14), qx = Math.round(W * 0.53), qt = Math.round(H * 0.36);
+      const wire = (x0: number, y0: number, x1: number, y1: number, sag: number) => {
+        n.fillStyle = "#4b5754";
+        for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) {
+          const t = (x - x0) / (x1 - x0);
+          n.fillRect(x, Math.round(y0 + (y1 - y0) * t + sag * 4 * t * (1 - t)), 1, 1);
+        }
+      };
+      wire(px - 5, top + 2, qx - 3, qt + 1, 6);
+      wire(px + 5, top + 2, qx + 3, qt + 1, 6);
+      wire(px - 3, top + 6, qx, qt + 4, 7);
+      n.fillStyle = "#3e4a47";
+      n.fillRect(px - 1, top, 2, hz + 6 - top);
+      n.fillRect(px - 6, top + 2, 12, 1);
+      n.fillRect(px - 4, top + 6, 8, 1);
+      n.fillRect(qx, qt, 1, hz - qt);
+      n.fillRect(qx - 3, qt + 1, 7, 1);
+    }
     this.clouds = [0, 1, 2, 3, 4].map((i) => ({
       s: cloudSprite(Math.round(H * (0.04 + (i % 2) * 0.022)), "#fbfaf4", "#dfeaee"),
       x: (i * 0.23 + 0.03) * W,

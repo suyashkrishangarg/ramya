@@ -1,6 +1,6 @@
 "use client";
 /* Real screenshots of ramharness, one surface at a time. Every picture is a render of the real
-   app replaying a real session (NIM, Nemotron 3.5 Super): no invented UI. */
+   app after a real session (NVIDIA NIM, Nemotron 3.5 Super): no invented UI. */
 import { useState } from "react";
 
 export type Shot = { key: string; label: string; src: string; alt: string; w: number; h: number; tall?: boolean };
@@ -9,18 +9,18 @@ export const HARNESS_SHOTS: Shot[] = [
   {
     key: "desktop",
     label: "Desktop",
-    src: "/shots/desktop-light.webp",
-    alt: "The ramharness desktop app after a real session: the request, a collapsed line of steps (read 2 files, edited 1, ran 2 commands, 1 failed), the answer, and the change to headers.py in the side panel",
-    w: 1600,
-    h: 1012,
+    src: "/shots/app-work.webp",
+    alt: "The ramharness desktop app after a real session: the request, the steps it took (read 2 files, edited 1, ran the tests), the answer, and the change to headers.py in the side panel",
+    w: 1800,
+    h: 1125,
   },
   {
     key: "dusk",
     label: "Desktop at dusk",
-    src: "/shots/desktop-dark.webp",
+    src: "/shots/app-work-dark.webp",
     alt: "The same session in the desktop app's dark theme",
-    w: 1600,
-    h: 1012,
+    w: 1800,
+    h: 1125,
   },
   {
     key: "terminal",
@@ -66,7 +66,7 @@ export function ShotTabs({ shots = HARNESS_SHOTS, initial = 0 }: { shots?: Shot[
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={s.key} src={s.src} alt={s.alt} width={s.w} height={s.h} decoding="async" />
       </div>
-      <p className="px-shots__note">Real screenshots of one real session: the agent fixed a small header parser and ran its tests.</p>
+      <p className="px-shots__note">Real screenshots of real sessions: the agent fixed a small header parser and ran its tests.</p>
     </div>
   );
 }

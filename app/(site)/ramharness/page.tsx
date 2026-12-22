@@ -150,13 +150,10 @@ export default function RamharnessPage() {
             </div>
             <div className="px-cards" data-stagger>
               {HARNESS_FEATURES.map((f) => (
-                <div className="px-card px-frame" key={f.title} data-fx="rise" data-tilt="6">
-                  <span className="px-card__ico">
-                    <PixelIcon name={f.icon} size={32} />
-                  </span>
+                <div className="px-open" key={f.title} data-fx="rise">
+                  <PixelIcon name={f.icon} size={40} />
                   <h3 className="px-h3">{f.title}</h3>
                   <p>{f.body}</p>
-                  <span className="px-card__glare" aria-hidden="true" />
                 </div>
               ))}
             </div>

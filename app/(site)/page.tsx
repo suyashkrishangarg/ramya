@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { JsonLd } from "@/components/json-ld";
 import {
   GITHUB,
@@ -16,8 +15,8 @@ import {
 import { PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
 import { BenchBars, Kicker, Morph, SectionHead, Vista, VistaTerm, VistaWindow, Words } from "@/components/pixel/ui";
-import { ShotTabs } from "@/components/pixel/shots";
-import { FAQ, HARNESS_FEATURES, MARQUEE, PROOF } from "@/components/pixel/content";
+import { AppShot, Tour } from "@/components/pixel/tour";
+import { FAQ, MARQUEE, PROOF } from "@/components/pixel/content";
 
 /*
   the home page: an afternoon world with the leaf layer gathering into shapes as you read, the two
@@ -70,57 +69,33 @@ export default async function Home({ searchParams }: HomeProps) {
       <PixelNav current="home" />
       <main id="main">
         {/* ---------------- hero: the afternoon ---------------- */}
-        <section className="px-hero" aria-labelledby="hero-h">
-          <canvas className="px-scene" data-scene="day" aria-hidden="true" />
-          <div className="px-floats" aria-hidden="true">
-            <div className="px-floaty px-frame px-frame--dark" style={{ "--k": 0, "--rot": "-4deg", left: "3%", bottom: "12%" } as CSSProperties}>
-              <p className="px-mini">
-                <span>~ ❯</span> raminfer bench
-                <br />
-                Qwen3.5-4B prefill <b>84.2 t/s</b>
-              </p>
-            </div>
-            <div className="px-floaty px-frame" style={{ "--k": 1, "--rot": "3deg", "--dl": "0.6s", right: "4%", top: "21%" } as CSSProperties}>
-              <p className="px-mini-ask">
-                Run <code>cargo test</code>?
-              </p>
-              <span className="px-mini-btns">
-                <i className="is-yes">Allow once</i>
-                <i>Deny</i>
+        <section className="px-hero px-hero--home" aria-labelledby="hero-h">
+          <canvas className="px-scene" data-scene="day" data-wires="off" aria-hidden="true" />
+          <div className="px-wrap px-hero__center">
+            <Kicker tone="sea">raminfer {RAMINFER_VERSION} · ramharness {HARNESS_VERSION}</Kicker>
+            <h1 className="px-h1" id="hero-h" data-fx="drop">
+              <Words text={title} />
+              <span className="px-h1__pix px-pix">
+                <Words text={accent} from={title.split(" ").length} />
               </span>
+            </h1>
+            <p className="px-lead" data-fx="rise">
+              <b>raminfer</b> runs models up to 40B parameters on an ordinary laptop. <b>ramharness</b> is an open agent for any model, local or cloud, that works in a sandbox and logs every step.
+            </p>
+            <div className="px-row px-row--center" data-fx="rise">
+              <a className="px-btn px-btn--lg" href={HARNESS_SETUP}>
+                Download ramharness <span className="px-arr">→</span>
+              </a>
+              <Link className="px-btn px-btn--light px-btn--lg" href="/raminfer">
+                Meet raminfer
+              </Link>
             </div>
-            <div className="px-floaty px-frame px-frame--moss" style={{ "--k": 2, "--rot": "-2deg", "--dl": "1.1s", right: "7%", bottom: "9%" } as CSSProperties}>
-              <p className="px-mini-stat">
-                <b>4.8×</b>prefill vs llama.cpp
-                <br />a 35B model on 16 GB
-              </p>
-            </div>
+            <p className="px-hero__note" data-fx="rise">
+              <span>Free · open source · Windows, Linux and macOS</span>
+            </p>
           </div>
-          <div className="px-wrap px-hero__grid">
-            <div className="px-hero__text">
-              <Kicker tone="sea">raminfer {RAMINFER_VERSION} · ramharness {HARNESS_VERSION}</Kicker>
-              <h1 className="px-h1" id="hero-h" data-fx="drop">
-                <Words text={title} />
-                <span className="px-h1__pix px-pix">
-                  <Words text={accent} from={title.split(" ").length} />
-                </span>
-              </h1>
-              <p className="px-lead px-lead--glass" data-fx="rise">
-                <b>raminfer</b> is the fastest and most complete way to run models up to 40B parameters on an ordinary laptop. <b>ramharness</b> is an open agent harness for any model, local or cloud, in a sandbox, with a session log you can replay.
-              </p>
-              <div className="px-row" data-fx="rise">
-                <a className="px-btn px-btn--lg" href={HARNESS_SETUP}>
-                  Download ramharness <span className="px-arr">→</span>
-                </a>
-                <Link className="px-btn px-btn--light px-btn--lg" href="/raminfer">
-                  Meet raminfer
-                </Link>
-              </div>
-              <p className="px-hero__note" data-fx="rise">
-                <span>Free · open source · Windows and Linux</span>
-              </p>
-            </div>
-            <Morph shape="ramya,chip,48,cat,term" className="px-morph--hero" />
+          <div className="px-wrap px-hero__stage" data-fx="rise" data-noleaf>
+            <AppShot shot="work" eager />
           </div>
         </section>
 
@@ -177,7 +152,7 @@ export default async function Home({ searchParams }: HomeProps) {
               </article>
               <article className="px-card px-frame px-prod" data-fx="dissolve" data-tilt="3">
                 <Vista className="px-prod__art" scene="dusk">
-                  <VistaWindow src="/shots/desktop-dusk.webp" alt="" title="ramharness" width={1600} height={1012} />
+                  <VistaWindow src="/shots/app-home-dark.webp" alt="" title="ramharness" width={1800} height={1125} />
                 </Vista>
                 <div className="px-prod__in">
                   <span className="px-tag px-tag--moss">new · {HARNESS_VERSION}</span>
@@ -207,13 +182,10 @@ export default async function Home({ searchParams }: HomeProps) {
             </div>
             <div className="px-princ" data-stagger>
               {HOLD.map((h) => (
-                <div className="px-card px-frame" key={h.title} data-fx="pop" data-tilt="6">
-                  <span className="px-card__ico">
-                    <PixelIcon name={h.icon} size={32} />
-                  </span>
+                <div className="px-open" key={h.title} data-fx="rise">
+                  <PixelIcon name={h.icon} size={40} />
                   <h3 className="px-h3">{h.title}</h3>
                   <p>{h.body}</p>
-                  <span className="px-card__glare" aria-hidden="true" />
                 </div>
               ))}
             </div>
@@ -271,20 +243,8 @@ export default async function Home({ searchParams }: HomeProps) {
               />
               <Morph shape="lock,log" tone="sea" />
             </div>
-            <ShotTabs />
-            <div className="px-cards" data-stagger style={{ marginTop: 64 }}>
-              {HARNESS_FEATURES.slice(0, 6).map((f) => (
-                <div className="px-card px-frame" key={f.title} data-fx="rise" data-tilt="6">
-                  <span className="px-card__ico">
-                    <PixelIcon name={f.icon} size={32} />
-                  </span>
-                  <h3 className="px-h3">{f.title}</h3>
-                  <p>{f.body}</p>
-                  <span className="px-card__glare" aria-hidden="true" />
-                </div>
-              ))}
-            </div>
-            <div className="px-row px-row--center">
+            <Tour />
+            <div className="px-row px-row--center px-row--after">
               <a className="px-btn px-btn--lg" href={HARNESS_SETUP}>
                 Download for Windows
               </a>
