@@ -41,7 +41,8 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
       "Projects and chats, with tool steps and diffs",
       "Approvals, plan mode and undo",
       "Files, changes and tasks beside the chat; Ctrl+K palette",
-      "API keys kept in Windows Credential Manager",
+      "Every model from every provider in one searchable window",
+      "Your own providers; keys stay in Windows Credential Manager",
       "Signed updates that wait until no turn is running",
     ],
   },
@@ -234,7 +235,7 @@ export default function RamharnessPage() {
                 accent="behind one interface."
                 lead={
                   <>
-                    Pick with <code>--provider</code>. Chain fallbacks for outages with <code>--fallback</code>, and escalate a struggling turn with <code>--escalate-to</code>.
+                    Pick with <code>--provider</code>, or add your own OpenAI-compatible server with <code>ramharness providers add</code>. Chain fallbacks for outages with <code>--fallback</code>, and escalate a struggling turn with <code>--escalate-to</code>.
                   </>
                 }
               />

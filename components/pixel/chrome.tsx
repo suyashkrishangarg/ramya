@@ -41,7 +41,7 @@ export function PixelNav({ current }: { current?: Page }) {
         <Link className="px-announce" href="/ramharness">
           <span className="px-announce__tag">New</span>
           <span>
-            ramharness {HARNESS_VERSION}: it now keeps itself up to date, in the app, the terminal and VS Code
+            ramharness {HARNESS_VERSION}: add your own model providers, and pick a model in seconds
           </span>
           <span className="px-announce__go" aria-hidden="true">
             →
