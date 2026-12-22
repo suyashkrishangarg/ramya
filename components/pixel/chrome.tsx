@@ -188,6 +188,7 @@ export function PixelFooter({ title, line, accent = "Press start." }: { title: s
                 <li><Link href="/ramharness#install">Install</Link></li>
                 <li><a href={HARNESS_GUIDE}>User guide</a></li>
                 <li><a href={HARNESS_GITHUB}>Source</a></li>
+                <li><Link href="/ramharness/privacy">Privacy</Link></li>
               </ul>
             </div>
             <div>
