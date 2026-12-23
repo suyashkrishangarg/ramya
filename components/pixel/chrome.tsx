@@ -41,7 +41,7 @@ export function PixelNav({ current }: { current?: Page }) {
         <Link className="px-announce" href="/ramharness">
           <span className="px-announce__tag">New</span>
           <span>
-            ramharness {HARNESS_VERSION}: a clearer model picker and a page for plugins
+            ramharness {HARNESS_VERSION}: faster edits and search, and longer chats for less
           </span>
           <span className="px-announce__go" aria-hidden="true">
             →

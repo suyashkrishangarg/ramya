@@ -28,6 +28,7 @@ const TIMELINE: { when: string; what: string; body: string; done: boolean }[] = 
   { when: "Dec 2026", what: "ramharness v0.4.1", body: "The desktop app on a Mac and on Linux, formatted replies in VS Code, and a new app icon.", done: true },
   { when: "Dec 2026", what: "ramharness v0.4.2", body: "Use the ChatGPT Plus or Pro plan you already pay for, with no API key.", done: true },
   { when: "Dec 2026", what: "ramharness v0.4.3", body: "A clearer model picker, a page for plugins, and finished work that folds into one line.", done: true },
+  { when: "Dec 2026", what: "ramharness v0.4.4", body: "Faster edits and search, longer chats that cost less, and several API keys for one provider.", done: true },
   { when: "Next", what: "Ramya Flow", body: "Video and animation from a written description. Idea stage.", done: false },
 ];
 
