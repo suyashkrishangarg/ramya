@@ -41,7 +41,7 @@ export function PixelNav({ current }: { current?: Page }) {
         <Link className="px-announce" href="/ramharness">
           <span className="px-announce__tag">New</span>
           <span>
-            ramharness {HARNESS_VERSION}: a dropped connection no longer ends a turn
+            ramharness {HARNESS_VERSION}: the agent remembers more of what it read
           </span>
           <span className="px-announce__go" aria-hidden="true">
             →
