@@ -108,7 +108,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     name: "ramharness",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Windows 10, Windows 11, Linux, macOS",
-    softwareVersion: "0.4.5",
+    softwareVersion: "0.4.6",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     downloadUrl: "https://github.com/suyashkrishangarg/ramharness/releases/latest",
   };

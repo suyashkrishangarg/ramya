@@ -30,6 +30,7 @@ const TIMELINE: { when: string; what: string; body: string; done: boolean }[] = 
   { when: "Dec 2026", what: "ramharness v0.4.3", body: "A clearer model picker, a page for plugins, and finished work that folds into one line.", done: true },
   { when: "Dec 2026", what: "ramharness v0.4.4", body: "Faster edits and search, longer chats that cost less, and several API keys for one provider.", done: true },
   { when: "Dec 2026", what: "ramharness v0.4.5", body: "The agent looks again when a test still fails, and the Library shows pictures of what you made.", done: true },
+  { when: "Dec 2026", what: "ramharness v0.4.6", body: "Approvals show the change itself, and the agent is asked to run the tests when it changed code and did not.", done: true },
   { when: "Next", what: "Ramya Flow", body: "Video and animation from a written description. Idea stage.", done: false },
 ];
 
