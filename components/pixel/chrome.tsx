@@ -41,7 +41,7 @@ export function PixelNav({ current }: { current?: Page }) {
         <Link className="px-announce" href="/ramharness">
           <span className="px-announce__tag">New</span>
           <span>
-            ramharness {HARNESS_VERSION}: the agent remembers more of what it read
+            ramharness {HARNESS_VERSION}: the agent gets itself unstuck, and VS Code is rebuilt
           </span>
           <span className="px-announce__go" aria-hidden="true">
             →
