@@ -41,7 +41,7 @@ export function PixelNav({ current }: { current?: Page }) {
         <Link className="px-announce" href="/ramharness">
           <span className="px-announce__tag">New</span>
           <span>
-            ramharness {HARNESS_VERSION}: faster edits and search, and longer chats for less
+            ramharness {HARNESS_VERSION}: it looks again when a test still fails
           </span>
           <span className="px-announce__go" aria-hidden="true">
             →
