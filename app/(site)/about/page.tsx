@@ -35,7 +35,7 @@ const TIMELINE: { when: string; what: string; body: string; done: boolean }[] = 
   { when: "Dec 2026", what: "ramharness v0.4.8", body: "The agent keeps what it has read for longer, and sees a bug happen before it changes code.", done: true },
   { when: "Dec 2026", what: "ramharness v0.4.9", body: "The agent notices when it goes round in circles, skills can be used from the app, and the VS Code panel is rebuilt.", done: true },
   { when: "Dec 2026", what: "ramharness v0.4.10 to v0.4.12", body: "Provider keys are saved once for the app, the terminal and VS Code, and the agent remembers its own thinking during a task.", done: true },
-  { when: "Dec 2026", what: "ramharness v0.4.13", body: "Web search finds pages reliably again without a key, and PDFs on the web can be read.", done: true },
+  { when: "Dec 2026", what: "ramharness v0.4.13 and v0.4.14", body: "Web search finds pages reliably again without a key, and PDFs and pages that need JavaScript can be read.", done: true },
   { when: "Next", what: "Ramya Flow", body: "Video and animation from a written description. Idea stage.", done: false },
 ];
 
