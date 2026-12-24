@@ -176,7 +176,7 @@ export default function RamharnessPage() {
                 id="safety-h"
                 title="Commands run"
                 accent="in a sandbox."
-                lead="The operating system enforces it, on Windows 11 too. Windows 10 has no sandbox yet. The network is off until you allow it, and permissions use Claude Code's rule syntax. Full access turns the sandbox off, for the chats where you choose it."
+                lead="The operating system enforces it, on Windows 11 too. Windows 10 has no sandbox yet. Commands have no network until you allow it, and permissions use Claude Code's rule syntax. Full access turns the sandbox off, for the chats where you choose it."
               />
               <ul className="px-feats" data-stagger>
                 {[

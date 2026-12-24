@@ -2,7 +2,7 @@
   the words and figures of the public site. Every number comes from the raminfer README (measured
   back to back on an i5-13420H laptop: 4 performance + 4 efficiency cores, 16 GiB of DDR5-4800, an
   NVMe SSD and no graphics card beyond the built-in Intel UHD) or from the ramharness README and its
-  v0.3.0 to v0.4.14 releases. Change a figure only together with its source.
+  v0.3.0 to v0.4.15 releases. Change a figure only together with its source.
 */
 import type { IconName } from "./pixel-icon";
 
@@ -55,11 +55,11 @@ export const RAMINFER_COMMANDS: [string, string][] = [
 
 export const HARNESS_FEATURES: { icon: IconName; title: string; body: string }[] = [
   { icon: "route", title: "Any model, with routing", body: "Fallback chains for outages and rate limits, escalation to a stronger model when a turn struggles, a cheap model for summaries." },
-  { icon: "lock", title: "Safe by default", body: "An operating-system sandbox for every command: MXC on Windows 11, bubblewrap on Linux, Seatbelt on macOS. Windows 10 has none yet. Network off until you allow it." },
+  { icon: "lock", title: "Safe by default", body: "An operating-system sandbox for every command: MXC on Windows 11, bubblewrap on Linux, Seatbelt on macOS. Windows 10 has none yet. Commands have no network until you allow it." },
   { icon: "scroll", title: "Nothing is lost", body: "A durable event log you can replay. Crash recovery never re-runs a tool. Checkpoints, and rewind to any of them." },
   { icon: "heart", title: "Claude Code compatible", body: "Its skills, hooks (34 events), plugins, slash commands, output styles, custom agents, MCP servers and .lsp.json work unchanged." },
   { icon: "people", title: "The full agent tool kit", body: "Subagents and agent teams, plan mode, git worktrees, background commands, scheduled prompts, web search, computer use." },
-  { icon: "chip", title: "Context that lasts", body: "A cache-stable prompt, plus four ways to free context: the agent's own notes, automatic clearing, output caps and compaction." },
+  { icon: "chip", title: "Context that lasts", body: "A cache-stable prompt, plus four ways to free context: the agent's own notes, automatic clearing, long outputs kept in files, and compaction." },
   { icon: "term", title: "Steer while it works", body: "Type during a turn and the agent reads it at its next step. Esc interrupts. Shift+Tab plans first." },
   { icon: "bolt", title: "Built to be measured", body: "The Harness Lab benchmarks it against Codex and Claude Code, and evolve tunes it for each model, keeping only changes that score better." },
   { icon: "plug", title: "Embeddable", body: "A JSON-RPC server over stdio, pipes, TCP, HTTP+SSE or WebSocket, with Python and TypeScript SDKs." },
@@ -107,7 +107,7 @@ export const LAYERS: { name: string; body: string; tone: "moss" | "sea" | "sky" 
 export const FAQ: [string, string][] = [
   ["Are the betas free?", "Yes. raminfer and ramharness are free to download and run, and both are open source. raminfer needs no account; ramharness needs a local model, a ChatGPT Plus or Pro plan, or your own API key for a cloud one."],
   ["Will raminfer run on my computer?", "Windows 10 or 11, or Linux, on a 64-bit Intel or AMD processor with AVX2. No graphics card is needed; Vulkan and NVIDIA GPUs are used when present. Macs are not supported yet."],
-  ["Does anything I type go online?", "With raminfer, no: the model runs on your processor. With ramharness, only the steps you send to a cloud provider leave your machine, and commands have no network until you allow it."],
+  ["Does anything I type go online?", "With raminfer, no: the model runs on your processor. With ramharness, your messages and what the agent reads for them go to the model provider you pick, and the words of a web search go to a search service. Commands have no network until you allow it."],
   ["Which systems does ramharness support?", "Windows 10 and 11 (x64), macOS 13 or newer (Apple silicon and Intel), and Linux (x64 and arm64). Each has an installer with the desktop app and the ramharness command: an exe, a pkg, and a deb or rpm. An AppImage has the app alone."],
   ["Windows warned me about the installer.", "The ramharness installer is not code-signed yet, so SmartScreen may ask. Choose More info, then Run anyway. It installs for your user only, without admin rights. Smart App Control, where it is on, blocks unsigned apps and has no Run anyway."],
   ["My Mac says it cannot check the installer.", "Apple has not checked ramharness yet. Open the installer once, then go to System Settings, Privacy & Security, and choose Open Anyway. Installing with install.sh --app avoids the question."],

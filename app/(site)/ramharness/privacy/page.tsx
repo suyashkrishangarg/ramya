@@ -20,11 +20,11 @@ const PARTS: { title: string; body: string }[] = [
   },
   {
     title: "What stays on your computer",
-    body: "Chats, the agent's notes and settings are files in the .ramharness folder of your home folder. Files you add to a chat are copied into a .ramharness-files folder where that chat works. Deleting a chat, or these folders, removes them. The desktop app keeps API keys in your system's own key store, and Settings removes them. If you use your ChatGPT plan, its sign-in is kept in the .ramharness folder, in a file only your user account can read. Signing out deletes the sign-in and ends it at OpenAI; the account's email address stays in the file for next time.",
+    body: "Chats, the agent's notes and settings are files in the .ramharness folder of your home folder. Files you add to a chat are copied into a .ramharness-files folder where that chat works. Deleting a chat, or these folders, removes them. Very long command outputs are kept in .ramharness/outputs; files there older than seven days are deleted when you next start a chat, not with the chat they came from. The desktop app keeps API keys in your system's own key store, and Settings removes them. If you use your ChatGPT plan, its sign-in is kept in the .ramharness folder, in a file only your user account can read. Signing out deletes the sign-in and ends it at OpenAI; the account's email address stays in the file for next time.",
   },
   {
     title: "Other addresses it contacts",
-    body: "It asks GitHub whether there is a newer version, which you can turn off in the terminal and in VS Code. It asks your providers for their list of models. When the agent searches or opens a web page, the search service and that page see the request. Connectors and plugins you add contact the services they are made for.",
+    body: "It asks GitHub whether there is a newer version, which you can turn off in the terminal and in VS Code. It asks your providers for their list of models. The agent can search the web, and open the pages it found, without asking you: the search service sees the words of the search, and the page sees the visit. A page that arrives almost empty is opened through Jina Reader, which then sees its address. You can be asked first, or turn searching off, with a permission rule for WebSearch. Connectors and plugins you add contact the services they are made for.",
   },
   {
     title: "Tools installed beside it",
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
               </div>
             ))}
             <p className="px-small">
-              Written on 22 December 2026. The <a href={HARNESS_GITHUB}>source is open</a>, so you can check all of it. Questions:{" "}
+              Updated on 24 December 2026. The <a href={HARNESS_GITHUB}>source is open</a>, so you can check all of it. Questions:{" "}
               <a href={EMAIL}>write to us</a>.
             </p>
           </div>
