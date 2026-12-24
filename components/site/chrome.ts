@@ -19,7 +19,7 @@ export const HARNESS_MAC_INTEL = `${HARNESS_GITHUB}/releases/latest/download/ram
 export const harnessLinux = (arch: "x64" | "arm64", kind: string) => `${HARNESS_GITHUB}/releases/latest/download/ramharness-linux-${arch}.${kind}`;
 export const HARNESS_GUIDE = `${HARNESS_GITHUB}/blob/main/docs/guide.md`;
 export const HARNESS_SIGNING = `${HARNESS_GITHUB}/blob/main/docs/code-signing-policy.md`;
-export const HARNESS_VERSION = "v0.4.15";
+export const HARNESS_VERSION = "v0.5.0";
 export const HARNESS_NOTES = `${HARNESS_GITHUB}/releases/tag/${HARNESS_VERSION}`;
 export const RAMINFER_VERSION = "v0.1.1";
 
@@ -44,7 +44,7 @@ export function navHtml(base: "" | "/", current?: "about" | "contact", opts: { m
     </nav>
     <div class="nav__actions">
       ${opts.member ? '<a class="nav__link" href="/profile">Your spot</a>' : '<a class="nav__link" href="/signup">Early access</a>'}
-      <a class="btn btn--primary" href="/#download">Download</a>
+      <a class="btn btn--primary" href="/download">Download</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -59,7 +59,7 @@ export function footerHtml(base: "" | "/", close: { h2: string; line: string }) 
     <div class="closing__cta close--word">
       <div class="section-head--split">
         <div><h2 id="close-h">${close.h2}</h2><p class="t-lead">${close.line}</p></div>
-        <a class="btn btn--primary" href="/#download">Download the betas${ARROW}</a>
+        <a class="btn btn--primary" href="/download">Download${ARROW}</a>
       </div>
       <p class="close__word" aria-hidden="true">ramya ai</p>
     </div>
@@ -70,7 +70,7 @@ export function footerHtml(base: "" | "/", close: { h2: string; line: string }) 
           <p class="footer__lede">Local-first AI, built in India.</p>
         </div>
         <div class="span-2 footer__col"><h3>raminfer</h3><ul><li><a href="/raminfer">The engine</a></li><li><a href="/raminfer#bench">Benchmarks</a></li><li><a href="/#faq">Questions</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>ramharness</h3><ul><li><a href="/ramharness">Overview</a></li><li><a href="/ramharness#install">Install</a></li><li><a href="/signup">Early access list</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>ramharness</h3><ul><li><a href="/ramharness">Overview</a></li><li><a href="/download">Download</a></li><li><a href="/signup">Early access list</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="${GITHUB}">GitHub</a></li><li><a href="${GUIDE}">Guide</a></li><li><a href="${ISSUES}">Issues</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div>
       </div>

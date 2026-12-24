@@ -3,7 +3,7 @@ import Link from "next/link";
 import { GITHUB, GUIDE, ISSUES, RAMINFER_VERSION, RELEASES } from "@/components/site/chrome";
 import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
-import { BenchBars, Morph, SectionHead, Terminal, Vista, VistaTerm } from "@/components/pixel/ui";
+import { BenchBars, SectionHead, Terminal, Vista, VistaTerm } from "@/components/pixel/ui";
 import { MACHINE, PROOF, RAMINFER_COMMANDS, RAMINFER_FEATURES } from "@/components/pixel/content";
 
 /*
@@ -29,11 +29,10 @@ const RAMINFER_TAR = `${GITHUB}/releases/latest/download/raminfer-linux-x64.tar.
 export default function RaminferPage() {
   return (
     <>
-      <PixelNav current="raminfer" />
+      <PixelNav current="raminfer" leaves />
       <main id="main">
         <PageHero
           scene="golden"
-          kicker={`raminfer ${RAMINFER_VERSION} · open beta`}
           title="Models up to 40B,"
           accent="on your own computer."
           lead={
@@ -44,32 +43,28 @@ export default function RaminferPage() {
           morph="40b,chip,free"
         >
           <div className="px-row" data-fx="rise">
-            <a className="px-btn px-btn--lg" href={RELEASES}>
-              Download raminfer <span className="px-arr">→</span>
-            </a>
+            <Link className="px-btn px-btn--lg" href="/download#raminfer">
+              Download raminfer
+            </Link>
             <a className="px-btn px-btn--light px-btn--lg" href="#bench">
               See the numbers
             </a>
           </div>
           <p className="px-hero__note" data-fx="rise">
-            <span>Windows and Linux · no installer · no account · MIT</span>
+            Version {RAMINFER_VERSION.slice(1)}, open beta, for Windows and Linux. No account.
           </p>
         </PageHero>
 
         {/* ---------------- benchmarks ---------------- */}
         <section className="px-section px-dark" id="bench" aria-labelledby="bench-h">
           <div className="px-wrap">
-            <div className="px-head-row">
-              <SectionHead
+            <SectionHead
                 tone="light"
-                kicker="Benchmarks"
                 id="bench-h"
                 title="Same laptop, same models,"
                 accent="back to back."
                 lead={`Against llama.cpp on an ${MACHINE}. The longer bar is better.`}
               />
-              <Morph shape="48" tone="night" />
-            </div>
             <BenchBars />
             <div className="px-stats" data-stagger>
               {PROOF.slice(0, 3).map((p) => (
@@ -98,10 +93,7 @@ export default function RaminferPage() {
         {/* ---------------- features ---------------- */}
         <section className="px-section" aria-labelledby="feat-h">
           <div className="px-wrap">
-            <div className="px-head-row">
-              <SectionHead kicker="What it does" id="feat-h" title="Everything a local model" accent="should do." lead="Chat, apps, pictures and speech, on your own processor. A graphics card is used when present, never required." />
-              <Morph shape="chip" tone="moss" />
-            </div>
+            <SectionHead id="feat-h" title="Everything a local model" accent="should do." lead="Chat, apps, pictures and speech, on your own processor. A graphics card is used when present, never required." />
             <ul className="px-feats" data-stagger>
               {RAMINFER_FEATURES.map((f) => (
                 <li key={f.title} className="px-feat px-frame" data-fx="rise">
@@ -123,7 +115,6 @@ export default function RaminferPage() {
           <div className="px-wrap px-split">
             <div>
               <SectionHead
-                kicker="In the terminal"
                 id="run-h"
                 title="Unzip it."
                 accent="Run it."
@@ -162,7 +153,7 @@ export default function RaminferPage() {
         {/* ---------------- what it needs + download ---------------- */}
         <section className="px-section" id="download" aria-labelledby="dl-h">
           <div className="px-wrap px-split">
-            <div className="px-card px-frame px-picture" data-fx="dissolve" data-tilt="4">
+            <div className="px-card px-frame px-picture" data-fx="rise">
               <Vista scene="golden">
                 <VistaTerm
                   lines={[
@@ -171,10 +162,9 @@ export default function RaminferPage() {
                   ]}
                 />
               </Vista>
-              <span className="px-card__glare" aria-hidden="true" />
             </div>
             <div>
-              <SectionHead kicker="Download" id="dl-h" title="Free, for the computer" accent="you already have." />
+              <SectionHead id="dl-h" title="Free, for the computer" accent="you already have." />
               <ul className="px-ticks" data-stagger>
                 <li data-fx="rise">Windows 10 or 11, or Linux, on a 64-bit Intel or AMD processor with AVX2</li>
                 <li data-fx="rise">No graphics card needed; Vulkan and NVIDIA GPUs are used when present</li>
@@ -182,10 +172,10 @@ export default function RaminferPage() {
                 <li data-fx="rise">Macs are not supported yet</li>
               </ul>
               <div className="px-row">
-                <a className="px-btn px-btn--sea" href={RAMINFER_ZIP}>
+                <a className="px-btn" href={RAMINFER_ZIP}>
                   Windows zip
                 </a>
-                <a className="px-btn px-btn--sea" href={RAMINFER_TAR}>
+                <a className="px-btn" href={RAMINFER_TAR}>
                   Linux tar.gz
                 </a>
               </div>

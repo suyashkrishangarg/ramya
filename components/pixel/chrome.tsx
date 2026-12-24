@@ -1,22 +1,12 @@
 /*
-  the frame of every public page: the announcement strip, the floating nav, the leaf layer, the
-  afternoon hero of the inner pages, and the evening footer (styles in app/(site)/pixel.css).
+  the frame of every public page: the announcement strip and the nav, the two kinds of opening (the
+  pixel afternoon, or words on paper), and the evening footer (styles in app/(site)/pixel.css).
 */
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import {
-  EMAIL,
-  GITHUB,
-  GUIDE,
-  HARNESS_GITHUB,
-  HARNESS_GUIDE,
-  HARNESS_SETUP,
-  HARNESS_VERSION,
-  ISSUES,
-  RELEASES,
-} from "@/components/site/chrome";
-import { Kicker, Morph, Words } from "./ui";
+import { GUIDE, HARNESS_GITHUB, HARNESS_GUIDE, HARNESS_SIGNING, HARNESS_VERSION } from "@/components/site/chrome";
+import { Morph } from "./ui";
 
 export function Logo() {
   return (
@@ -27,51 +17,44 @@ export function Logo() {
   );
 }
 
-type Page = "home" | "ramharness" | "raminfer" | "about" | "contact";
+type Page = "home" | "ramharness" | "raminfer" | "download" | "changelog" | "security" | "about" | "contact";
 
-export function PixelNav({ current }: { current?: Page }) {
-  const cur = (k: Page) => (current === k ? { "aria-current": "page" as const } : {});
+const NAV: [Page, string][] = [
+  ["ramharness", "ramharness"],
+  ["raminfer", "raminfer"],
+  ["security", "Security"],
+  ["changelog", "Changelog"],
+  ["about", "Company"],
+];
+
+/** `leaves`: the drifting leaf layer, for pages with a Morph to gather in */
+export function PixelNav({ current, leaves }: { current?: Page; leaves?: boolean }) {
   return (
     <>
-      <canvas className="px-leaves" aria-hidden="true" />
+      {leaves ? <canvas className="px-leaves" aria-hidden="true" /> : null}
       <header className="px-nav">
         <a className="px-skip" href="#main">
           Skip to content
         </a>
-        <Link className="px-announce" href="/ramharness">
+        <Link className="px-announce" href="/changelog">
           <span className="px-announce__tag">New</span>
-          <span>
-            ramharness {HARNESS_VERSION}: one place for your keys, and an agent that remembers its thinking
-          </span>
-          <span className="px-announce__go" aria-hidden="true">
-            →
-          </span>
+          <span>ramharness {HARNESS_VERSION} edits Word files and keeps their look</span>
         </Link>
         <div className="px-nav__wrap">
           <nav className="px-nav__bar" aria-label="Main">
             <Logo />
             <div className="px-nav__menu" id="px-menu">
-              <Link className="px-nav__link" href="/ramharness" {...cur("ramharness")}>
-                ramharness
-              </Link>
-              <Link className="px-nav__link" href="/raminfer" {...cur("raminfer")}>
-                raminfer
-              </Link>
-              <Link className="px-nav__link" href="/raminfer#bench">
-                Benchmarks
-              </Link>
-              <Link className="px-nav__link" href="/about" {...cur("about")}>
-                About
-              </Link>
-              <Link className="px-nav__link" href="/contact" {...cur("contact")}>
-                Contact
-              </Link>
+              {NAV.map(([k, label]) => (
+                <Link key={k} className="px-nav__link" href={`/${k}`} aria-current={current === k ? "page" : undefined}>
+                  {label}
+                </Link>
+              ))}
             </div>
             <div className="px-nav__actions">
               <a className="px-btn px-btn--light px-btn--sm px-nav__gh" href={HARNESS_GITHUB}>
                 GitHub
               </a>
-              <Link className="px-btn px-btn--sm" href="/#download">
+              <Link className="px-btn px-btn--sm" href="/download">
                 Download
               </Link>
               <button className="px-nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="px-menu" data-nav-toggle>
@@ -81,88 +64,85 @@ export function PixelNav({ current }: { current?: Page }) {
               </button>
             </div>
           </nav>
-          <span className="px-xp" aria-hidden="true">
-            <i />
-          </span>
         </div>
       </header>
     </>
   );
 }
 
-/** the afternoon world behind an inner page's opening */
-export function PageHero({
-  scene = "day",
-  kicker,
-  title,
-  accent,
-  lead,
-  children,
-  morph,
-  side,
-}: {
-  scene?: "day" | "golden";
-  kicker: string;
-  title: string;
-  accent?: string;
-  lead: ReactNode;
-  children?: ReactNode;
-  morph?: string;
-  side?: ReactNode;
-}) {
-  const n = title.split(" ").length;
+/** the opening of a plain page: words on paper */
+export function PageTop({ title, lead }: { title: string; lead: ReactNode }) {
   return (
-    <section className={`px-hero px-hero--page${side ? " px-hero--side" : ""}`} aria-labelledby="hero-h">
-      <canvas className="px-scene" data-scene={scene} aria-hidden="true" />
-      <div className="px-wrap px-hero__grid">
-        <div className="px-hero__text">
-          <Kicker tone="sea">{kicker}</Kicker>
-          <h1 className="px-h1" id="hero-h" data-fx="drop">
-            <Words text={title} />
-            {accent ? (
-              <span className="px-h1__pix px-pix">
-                <Words text={accent} from={n} />
-              </span>
-            ) : null}
-          </h1>
-          <p className="px-lead px-lead--glass" data-fx="rise">
-            {lead}
-          </p>
-          {children}
-        </div>
-        {side ? <div className="px-hero__side" data-fx="dissolve">{side}</div> : morph ? <Morph shape={morph} className="px-morph--hero" /> : null}
+    <section className="px-top" aria-labelledby="hero-h">
+      <div className="px-wrap">
+        <h1 className="px-h1" id="hero-h">
+          {title}
+        </h1>
+        <p className="px-lead">{lead}</p>
       </div>
     </section>
   );
 }
 
-export function PixelFooter({ title, line, accent = "Press start." }: { title: string; line: string; accent?: string }) {
+/** the afternoon world behind an inner page's opening */
+export function PageHero({
+  scene = "day",
+  title,
+  accent,
+  lead,
+  children,
+  morph,
+}: {
+  scene?: "day" | "golden";
+  title: string;
+  accent?: string;
+  lead: ReactNode;
+  children?: ReactNode;
+  morph?: string;
+}) {
+  return (
+    <section className="px-hero" aria-labelledby="hero-h">
+      <canvas className="px-scene" data-scene={scene} aria-hidden="true" />
+      <div className="px-wrap px-hero__grid">
+        <div className="px-hero__text">
+          <h1 className="px-h1" id="hero-h">
+            {title}
+            {accent ? <span className="px-h1__pix"> {accent}</span> : null}
+          </h1>
+          <p className="px-lead px-lead--glass">{lead}</p>
+          {children}
+        </div>
+        {morph ? <Morph shape={morph} className="px-morph--hero" /> : null}
+      </div>
+    </section>
+  );
+}
+
+const COLS: [string, [string, string][]][] = [
+  ["Products", [["ramharness", "/ramharness"], ["raminfer", "/raminfer"], ["Download", "/download"], ["Changelog", "/changelog"]]],
+  ["Resources", [["ramharness guide", HARNESS_GUIDE], ["raminfer guide", GUIDE], ["Benchmarks", "/raminfer#bench"], ["Comparison", `${HARNESS_GITHUB}/blob/main/docs/comparison.md`]]],
+  ["Company", [["About", "/about"], ["Contact", "/contact"], ["Early access", "/signup"], ["GitHub", HARNESS_GITHUB]]],
+  ["Trust", [["Security", "/security"], ["Privacy", "/ramharness/privacy"], ["Code signing", HARNESS_SIGNING], ["Report a problem", `${HARNESS_GITHUB}/issues`]]],
+];
+
+export function PixelFooter({ title, line }: { title: string; line: string }) {
   return (
     <footer className="px-foot">
       <section className="px-dusk" aria-labelledby="dusk-h">
         <canvas className="px-scene" data-scene="dusk" aria-hidden="true" />
-        <div className="px-wrap px-dusk__in">
-          <Kicker tone="light">Free open betas</Kicker>
-          <h2 className="px-h2" id="dusk-h" data-fx="drop">
-            <Words text={title} />{" "}
-            <span className="px-dusk__accent">
-              <Words text={accent} from={title.split(" ").length} />
-            </span>
+        <div className="px-wrap">
+          <h2 className="px-h2" id="dusk-h">
+            {title}
           </h2>
-          <p className="px-lead" data-fx="rise">
-            {line}
-          </p>
-          <div className="px-row px-row--center" data-fx="rise">
-            <a className="px-btn px-btn--moss px-btn--lg" href={HARNESS_SETUP} data-gather>
-              Get ramharness
-            </a>
-            <a className="px-btn px-btn--light px-btn--lg" href={RELEASES} data-gather>
-              Get raminfer
-            </a>
+          <p className="px-lead">{line}</p>
+          <div className="px-row px-row--center">
+            <Link className="px-btn px-btn--lg" href="/download" data-gather>
+              Download
+            </Link>
+            <Link className="px-btn px-btn--light px-btn--lg" href="/contact" data-gather>
+              Talk to us
+            </Link>
           </div>
-          <p className="px-dusk__hint" aria-hidden="true">
-            hover a button and the fireflies gather
-          </p>
         </div>
       </section>
       <div className="px-foot__main">
@@ -170,44 +150,22 @@ export function PixelFooter({ title, line, accent = "Press start." }: { title: s
           <div className="px-foot__cols">
             <div className="px-foot__brand">
               <Logo />
-              <p>Open-source AI, built in India. Fast local inference and an agent harness you can trust.</p>
+              <p>AI cheap enough to use every day, on the computer you already own. Built in India.</p>
             </div>
-            <div>
-              <h3>raminfer</h3>
-              <ul>
-                <li><Link href="/raminfer">The engine</Link></li>
-                <li><Link href="/raminfer#bench">Benchmarks</Link></li>
-                <li><a href={GUIDE}>Guide</a></li>
-                <li><a href={GITHUB}>Source</a></li>
-              </ul>
-            </div>
-            <div>
-              <h3>ramharness</h3>
-              <ul>
-                <li><Link href="/ramharness">Overview</Link></li>
-                <li><Link href="/ramharness#install">Install</Link></li>
-                <li><a href={HARNESS_GUIDE}>User guide</a></li>
-                <li><a href={HARNESS_GITHUB}>Source</a></li>
-                <li><Link href="/ramharness/privacy">Privacy</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3>ramya ai</h3>
-              <ul>
-                <li><Link href="/about">About</Link></li>
-                <li><Link href="/contact">Contact</Link></li>
-                <li><Link href="/signup">Early access list</Link></li>
-                <li><a href={ISSUES}>Report a bug</a></li>
-                <li><a href={EMAIL}>Email us</a></li>
-              </ul>
-            </div>
+            {COLS.map(([head, links]) => (
+              <div key={head}>
+                <h3>{head}</h3>
+                <ul>
+                  {links.map(([label, href]) => (
+                    <li key={label}>{href.startsWith("/") ? <Link href={href}>{label}</Link> : <a href={href}>{label}</a>}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-          <p className="px-foot__word" aria-hidden="true">
-            ramya ai
-          </p>
           <div className="px-foot__legal">
-            <span>© 2026 ramya ai · built in India</span>
-            <span>raminfer is MIT-licensed · ramharness is Apache-2.0</span>
+            <span>© 2026 ramya ai</span>
+            <span>Product names and logos belong to their owners</span>
           </div>
         </div>
       </div>

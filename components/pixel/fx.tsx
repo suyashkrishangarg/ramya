@@ -7,11 +7,9 @@
   [data-scene="day|golden"] canvas    the afternoon world (components/pixel/world.ts: DayScene)
   [data-scene="dusk"] canvas          the evening world in the footer, with fireflies
   .px-leaves canvas + [data-morph]     the leaf layer, and where leaves gather ("chip", "cycle" lists)
-  [data-fx]                            how a block arrives when it scrolls into view: dissolve,
-                                       drop (word by word), type, pop, rise
+  [data-fx]                            a block that rises into place when it scrolls into view
   [data-stagger]                       numbers its children so they arrive one after another
-  [data-count] [data-bar] [data-term]  count-ups, health bars and terminals that play once in view
-  [data-tilt]                          3D tilt with a moving glare under the pointer
+  [data-count] [data-bar] [data-term]  count-ups, bars and terminals that play once in view
   [data-copy] [data-nav-toggle]        copy buttons and the small-screen menu
 
   Everything that moves stops for prefers-reduced-motion, and each loop sleeps while off screen.
@@ -63,9 +61,7 @@ export function PixelFX() {
       const t0 = performance.now(), dur = 1100;
       const tick = (now: number) => {
         const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        // the last digits flicker like a score counter before they settle
-        const v = k < 1 ? to * e + (Math.random() - 0.5) * to * 0.04 * (1 - k) : to;
-        el.textContent = pre + Math.max(0, v).toFixed(dec) + suf;
+        el.textContent = pre + (to * e).toFixed(dec) + suf;
         if (k < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -98,9 +94,8 @@ export function PixelFX() {
     const nav = document.querySelector<HTMLElement>(".px-nav");
     let lastY = window.scrollY;
     const onScroll = () => {
-      const y = window.scrollY, max = root.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
       nav?.classList.toggle("is-scrolled", y > 24);
-      root.style.setProperty("--scroll", String(max > 0 ? y / max : 0));
       leaves?.scrolled(y - lastY);
       lastY = y;
     };
@@ -133,25 +128,6 @@ export function PixelFX() {
       offs.push(() => b.removeEventListener("click", f));
     });
 
-    /* ---------- tilt with glare ---------- */
-    if (!reduce && window.matchMedia("(hover: hover)").matches) {
-      document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
-        const max = parseFloat(el.dataset.tilt || "6");
-        const move = (e: PointerEvent) => {
-          const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-          el.style.setProperty("--ry", `${(x - 0.5) * max * 2}deg`);
-          el.style.setProperty("--rx", `${(0.5 - y) * max * 2}deg`);
-          el.style.setProperty("--gx", `${x * 100}%`);
-          el.style.setProperty("--gy", `${y * 100}%`);
-          el.classList.add("is-tilt");
-        };
-        const leave = () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); el.classList.remove("is-tilt"); };
-        el.addEventListener("pointermove", move);
-        el.addEventListener("pointerleave", leave);
-        offs.push(() => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); });
-      });
-    }
-
     /* ---------- the worlds ---------- */
     type Live = { el: HTMLElement; draw: (t: number, moving: boolean) => void; visible: boolean };
     const live: Live[] = [];
@@ -181,7 +157,8 @@ export function PixelFX() {
         host.addEventListener("pointermove", pm);
         offs.push(() => host.removeEventListener("pointermove", pm));
         live.push({ el: cv, draw: (t, m) => s.draw(t, m), visible: true });
-        const ro = new ResizeObserver(() => s.resize());
+        // resizing empties a canvas: with reduced motion nothing else would draw it again
+        const ro = new ResizeObserver(() => { s.resize(); if (reduce) s.draw(0, false); });
         ro.observe(cv);
         offs.push(() => ro.disconnect());
       } else {
@@ -199,7 +176,8 @@ export function PixelFX() {
           },
           visible: true,
         });
-        const ro = new ResizeObserver(() => s.resize());
+        // resizing empties a canvas: with reduced motion nothing else would draw it again
+        const ro = new ResizeObserver(() => { s.resize(); if (reduce) s.draw(0, false); });
         ro.observe(cv);
         offs.push(() => ro.disconnect());
       }

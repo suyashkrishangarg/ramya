@@ -2,7 +2,7 @@
   the words and figures of the public site. Every number comes from the raminfer README (measured
   back to back on an i5-13420H laptop: 4 performance + 4 efficiency cores, 16 GiB of DDR5-4800, an
   NVMe SSD and no graphics card beyond the built-in Intel UHD) or from the ramharness README and its
-  v0.3.0 to v0.4.15 releases. Change a figure only together with its source.
+  v0.3.0 to v0.5.0 releases. Change a figure only together with its source.
 */
 import type { IconName } from "./pixel-icon";
 
@@ -30,7 +30,7 @@ export const PROOF: { to: number; decimals: number; prefix?: string; suffix: str
   { to: 4.8, decimals: 1, suffix: "×", label: "faster prefill on a 35B model larger than RAM" },
   { to: 8.6, decimals: 1, suffix: "×", label: "faster model load than llama.cpp" },
   { to: 31.4, decimals: 1, suffix: " t/s", label: "Qwen3.5-4B writing code with DFlash drafting, up from 14.1" },
-  { to: 833, decimals: 0, suffix: "", label: "tests in the ramharness suite" },
+  { to: 40, decimals: 0, suffix: "B", label: "parameters: the size of model raminfer is built to run at home" },
 ];
 
 export const RAMINFER_FEATURES: { icon: IconName; title: string; body: string }[] = [
@@ -61,8 +61,17 @@ export const HARNESS_FEATURES: { icon: IconName; title: string; body: string }[]
   { icon: "people", title: "The full agent tool kit", body: "Subagents and agent teams, plan mode, git worktrees, background commands, scheduled prompts, web search, computer use." },
   { icon: "chip", title: "Context that lasts", body: "A cache-stable prompt, plus four ways to free context: the agent's own notes, automatic clearing, long outputs kept in files, and compaction." },
   { icon: "term", title: "Steer while it works", body: "Type during a turn and the agent reads it at its next step. Esc interrupts. Shift+Tab plans first." },
-  { icon: "bolt", title: "Built to be measured", body: "The Harness Lab benchmarks it against Codex and Claude Code, and evolve tunes it for each model, keeping only changes that score better." },
+  { icon: "bolt", title: "Built to be measured", body: "It runs the same tasks on the same model as OpenCode and Claude Code, and evolve tunes it for each model, keeping only changes that score better." },
   { icon: "plug", title: "Embeddable", body: "A JSON-RPC server over stdio, pipes, TCP, HTTP+SSE or WebSocket, with Python and TypeScript SDKs." },
+];
+
+/** The same model and tasks for all three; from docs/benchmarks.md in the ramharness repo, 25 December 2026. */
+export const MEASURED: { row: string; cells: string[] }[] = [
+  { row: "Real bugs solved, of 23", cells: ["16", "15", "13"] },
+  { row: "Tokens for those bugs", cells: ["16.0 M", "22.6 M", "29.3 M"] },
+  { row: "Time for those bugs", cells: ["1 h 56 min", "2 h 49 min", "3 h 03 min"] },
+  { row: "Everyday tasks done right, of 56", cells: ["47", "47", "42"] },
+  { row: "Tokens for those tasks", cells: ["1.6 M", "4.1 M", "6.9 M"] },
 ];
 
 export const PROVIDERS: { id: string; key: string; model: string; local?: boolean }[] = [
@@ -96,16 +105,16 @@ export const COMPARE: { row: string; cells: string[] }[] = [
   { row: "IDE extension", cells: ["VS Code", "yes", "yes", "yes", "yes"] },
 ];
 
-export const LAYERS: { name: string; body: string; tone: "moss" | "sea" | "sky" | "bone" | "stone" }[] = [
-  { name: "chat · run · serve · SDKs", body: "How you talk to it: the terminal, scripts, the desktop app, VS Code, your own code.", tone: "bone" },
-  { name: "ram-server", body: "Providers and routing: raminfer, NIM, Gemini, OpenAI and more behind one interface.", tone: "sky" },
-  { name: "ram-core", body: "The session actor and the durable event log: replay and crash recovery.", tone: "sea" },
-  { name: "ram-agent", body: "The agent loop: context management, hooks, skills, subagents, MCP and language servers.", tone: "moss" },
-  { name: "ram-tools · ram-policy · ram-sandbox", body: "Tools, permissions, and the operating-system sandbox every command runs in.", tone: "stone" },
+export const LAYERS: { name: string; body: string }[] = [
+  { name: "chat · run · serve · SDKs", body: "How you talk to it: the terminal, scripts, the desktop app, VS Code, your own code." },
+  { name: "ram-server", body: "Providers and routing: raminfer, NIM, Gemini, OpenAI and more behind one interface." },
+  { name: "ram-core", body: "The session actor and the durable event log: replay and crash recovery." },
+  { name: "ram-agent", body: "The agent loop: context management, hooks, skills, subagents, MCP and language servers." },
+  { name: "ram-tools · ram-policy · ram-sandbox", body: "Tools, permissions, and the operating-system sandbox every command runs in." },
 ];
 
 export const FAQ: [string, string][] = [
-  ["Are the betas free?", "Yes. raminfer and ramharness are free to download and run, and both are open source. raminfer needs no account; ramharness needs a local model, a ChatGPT Plus or Pro plan, or your own API key for a cloud one."],
+  ["Is it free?", "Yes. raminfer and ramharness are free to download and run, and both are open source. raminfer needs no account; ramharness needs a local model, a ChatGPT Plus or Pro plan, or your own API key for a cloud one."],
   ["Will raminfer run on my computer?", "Windows 10 or 11, or Linux, on a 64-bit Intel or AMD processor with AVX2. No graphics card is needed; Vulkan and NVIDIA GPUs are used when present. Macs are not supported yet."],
   ["Does anything I type go online?", "With raminfer, no: the model runs on your processor. With ramharness, your messages and what the agent reads for them go to the model provider you pick, and the words of a web search go to a search service. Commands have no network until you allow it."],
   ["Which systems does ramharness support?", "Windows 10 and 11 (x64), macOS 13 or newer (Apple silicon and Intel), and Linux (x64 and arm64). Each has an installer with the desktop app and the ramharness command: an exe, a pkg, and a deb or rpm. An AppImage has the app alone."],
@@ -115,20 +124,34 @@ export const FAQ: [string, string][] = [
   ["How do I report a bug?", "Open an issue on the project's GitHub with the command you ran. For raminfer add what raminfer probe prints; for ramharness, what ramharness doctor prints."],
 ];
 
-export const MARQUEE = [
-  "OpenAI API",
-  "Anthropic API",
-  "Ollama apps",
-  "Qwen3.5 · Qwen3.6",
-  "Ternary Bonsai",
-  "Hugging Face models",
-  "Claude Code skills",
-  "MCP servers",
-  "VS Code",
-  "NVIDIA NIM",
-  "Gemini",
-  "OpenRouter",
+export type Release = { date: string; product: "raminfer" | "ramharness"; version: string; tag: string; body: string };
+/** what shipped, newest first; dates are those of the GitHub releases */
+export const SHIPPED: Release[] = [
+  { date: "2026-12-25", product: "ramharness", version: "v0.5.0", tag: "v0.5.0", body: "Word files can be changed and keep their look, long web pages can be searched, and everyday work takes fewer steps." },
+  { date: "2026-12-24", product: "ramharness", version: "v0.4.15", tag: "v0.4.15", body: "The agent finishes a reply that was cut off, lets slow commands go on in the background, and searches the web without asking." },
+  { date: "2026-12-24", product: "ramharness", version: "v0.4.13 and v0.4.14", tag: "v0.4.14", body: "Web search finds pages reliably again without a key, and PDFs and pages that need JavaScript can be read." },
+  { date: "2026-12-23", product: "ramharness", version: "v0.4.10 to v0.4.12", tag: "v0.4.12", body: "Provider keys are saved once for the app, the terminal and VS Code, and the agent remembers its own thinking during a task." },
+  { date: "2026-12-23", product: "ramharness", version: "v0.4.9", tag: "v0.4.9", body: "The agent notices when it goes round in circles, skills can be used from the app, and the VS Code panel is rebuilt." },
+  { date: "2026-12-23", product: "ramharness", version: "v0.4.8", tag: "v0.4.8", body: "The agent keeps what it has read for longer, and sees a bug happen before it changes code." },
+  { date: "2026-12-23", product: "ramharness", version: "v0.4.7", tag: "v0.4.7", body: "A dropped connection no longer ends a turn, and you can see and write to the agent's teammates." },
+  { date: "2026-12-23", product: "ramharness", version: "v0.4.6", tag: "v0.4.6", body: "Approvals show the change itself, and the agent is asked to run the tests when it changed code and did not." },
+  { date: "2026-12-23", product: "ramharness", version: "v0.4.5", tag: "v0.4.5", body: "The agent looks again when a test still fails, and the Library shows pictures of what you made." },
+  { date: "2026-12-23", product: "ramharness", version: "v0.4.4", tag: "v0.4.4", body: "Faster edits and search, longer chats that cost less, and several API keys for one provider." },
+  { date: "2026-12-22", product: "ramharness", version: "v0.4.3", tag: "v0.4.3", body: "A clearer model picker, a page for plugins, and finished work that folds into one line." },
+  { date: "2026-12-22", product: "ramharness", version: "v0.4.2", tag: "v0.4.2", body: "Use the ChatGPT Plus or Pro plan you already pay for, with no API key." },
+  { date: "2026-12-22", product: "ramharness", version: "v0.4.1", tag: "v0.4.1", body: "The desktop app on a Mac and on Linux, formatted replies in VS Code, and a new app icon." },
+  { date: "2026-12-22", product: "ramharness", version: "v0.4.0", tag: "v0.4.0", body: "Your own model providers, a simpler model picker, every thinking effort level, and plugins from a repository or folder." },
+  { date: "2026-12-21", product: "ramharness", version: "v0.3.3", tag: "v0.3.3", body: "Updates itself: the desktop app, the command line and the VS Code extension each check for a new version." },
+  { date: "2026-12-21", product: "ramharness", version: "v0.3.2", tag: "v0.3.2", body: "The command line on Linux and macOS, a browser the agent can use, and undo in VS Code." },
+  { date: "2026-12-21", product: "ramharness", version: "v0.3.1", tag: "v0.3.1", body: "One calm look across the desktop app, the terminal and VS Code, the same as this site." },
+  { date: "2026-12-19", product: "ramharness", version: "v0.3.0", tag: "v0.3.0", body: "The agent harness: desktop app, CLI, VS Code extension and a one-click installer." },
+  { date: "2026-12-15", product: "raminfer", version: "v0.1.1", tag: "v0.1.1", body: "The engine, in open beta for Windows and Linux." },
+  { date: "2026-12-02", product: "raminfer", version: "v0.1.0", tag: "v0.1.0", body: "The first public version of the engine." },
 ];
+export const releaseUrl = (r: Release) => `https://github.com/suyashkrishangarg/${r.product}/releases/tag/${r.tag}`;
+export const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+export const WORKS_WITH = ["NVIDIA", "Gemini", "OpenAI", "OpenRouter", "Ollama", "Hugging Face models", "MCP servers", "VS Code"];
 
 /** the ramya mark at 20 x 22 pixels, drawn from the brush logo (public/brand) */
 export const MARK = [

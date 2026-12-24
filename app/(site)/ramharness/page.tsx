@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import {
   HARNESS_GITHUB,
   HARNESS_GUIDE,
-  HARNESS_RELEASES,
-  HARNESS_MAC_ARM,
-  HARNESS_MAC_INTEL,
-  HARNESS_SETUP,
-  HARNESS_SIGNING,
-  harnessLinux,
   HARNESS_NOTES,
   HARNESS_VERSION,
 } from "@/components/site/chrome";
+import { GetApp } from "@/components/pixel/get-app";
 import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
 import { PixelIcon } from "@/components/pixel/pixel-icon";
-import { Morph, SectionHead } from "@/components/pixel/ui";
+import { SectionHead } from "@/components/pixel/ui";
 import { ShotTabs } from "@/components/pixel/shots";
-import { COMPARE, COMPARE_COLS, HARNESS_COMMANDS, HARNESS_FEATURES, LAYERS, PROVIDERS } from "@/components/pixel/content";
+import { COMPARE, COMPARE_COLS, HARNESS_COMMANDS, HARNESS_FEATURES, LAYERS, MEASURED, PROVIDERS } from "@/components/pixel/content";
 
 /*
   the ramharness page: the app playing out a task, the three ways in, what is in the box, the
@@ -80,10 +74,9 @@ const WAYS: { icon: "window" | "term" | "plug"; name: string; tag: string; items
 export default function RamharnessPage() {
   return (
     <>
-      <PixelNav current="ramharness" />
+      <PixelNav current="ramharness" leaves />
       <main id="main">
         <PageHero
-          kicker={`ramharness ${HARNESS_VERSION} · free beta`}
           title="An open agent harness"
           accent="for any model."
           lead={
@@ -94,39 +87,29 @@ export default function RamharnessPage() {
           morph="lock,log,route"
         >
           <div className="px-row" data-fx="rise">
-            <a className="px-btn px-btn--lg" href={HARNESS_SETUP}>
-              Download for Windows <span className="px-arr">→</span>
-            </a>
+            <GetApp />
             <a className="px-btn px-btn--light px-btn--lg" href={HARNESS_GITHUB}>
               Source on GitHub
             </a>
           </div>
           <p className="px-hero__note" data-fx="rise">
-            <span>Also for <a className="px-link" href="#install">macOS and Linux</a></span>
-            <a className="px-link" href={HARNESS_NOTES}>
-              What&apos;s new in {HARNESS_VERSION}
-            </a>
+            <span>Free, for Windows, macOS and Linux</span>
+            <a href={HARNESS_NOTES}>What is new in {HARNESS_VERSION.slice(1)}</a>
           </p>
         </PageHero>
 
         {/* ---------------- three ways in ---------------- */}
         <section className="px-section px-tint" aria-labelledby="ways-h">
           <div className="px-wrap">
-            <div className="px-head-row">
-              <SectionHead kicker="One engine" id="ways-h" title="Three ways" accent="to work with it." lead="The desktop app, the terminal and VS Code all talk to the same engine, with the same sessions." />
-              <Morph shape="term" tone="sea" />
-            </div>
+            <SectionHead id="ways-h" title="Three ways" accent="to work with it." lead="The desktop app, the terminal and VS Code all talk to the same engine, with the same sessions." />
             <div data-fx="rise" style={{ marginBottom: 64 }}>
               <ShotTabs />
             </div>
             <div className="px-cards" data-stagger>
               {WAYS.map((w) => (
-                <article className="px-card px-frame" key={w.name} data-fx="dissolve" data-tilt="6">
+                <article className="px-card px-frame" key={w.name} data-fx="rise">
                   <span className="px-card__ico">
                     <PixelIcon name={w.icon} size={34} />
-                  </span>
-                  <span className="px-tag px-tag--moss" style={{ alignSelf: "flex-start", marginBottom: 10 }}>
-                    {w.tag}
                   </span>
                   <h3 className="px-h3">{w.name}</h3>
                   <ul className="px-ticks">
@@ -134,7 +117,6 @@ export default function RamharnessPage() {
                       <li key={i}>{it}</li>
                     ))}
                   </ul>
-                  <span className="px-card__glare" aria-hidden="true" />
                 </article>
               ))}
             </div>
@@ -144,16 +126,12 @@ export default function RamharnessPage() {
         {/* ---------------- features ---------------- */}
         <section className="px-section" aria-labelledby="feat-h">
           <div className="px-wrap">
-            <div className="px-head-row">
-              <SectionHead
-                kicker="What's in the box"
+            <SectionHead
                 id="feat-h"
                 title="The full agent"
                 accent="tool kit."
                 lead="Plus git worktrees, background commands with live output, scheduled prompts, web fetch and search, images, computer use on Windows, Mac and Linux (X11), language servers, and document skills for Word, Excel, PowerPoint and PDF."
               />
-              <Morph shape="heart" tone="moss" />
-            </div>
             <div className="px-cards" data-stagger>
               {HARNESS_FEATURES.map((f) => (
                 <div className="px-open" key={f.title} data-fx="rise">
@@ -172,7 +150,6 @@ export default function RamharnessPage() {
             <div>
               <SectionHead
                 tone="light"
-                kicker="Safe by default"
                 id="safety-h"
                 title="Commands run"
                 accent="in a sandbox."
@@ -184,7 +161,7 @@ export default function RamharnessPage() {
                   ["term", "Linux", "bubblewrap"],
                   ["lock", "macOS", "Seatbelt"],
                 ].map(([i, t, b]) => (
-                  <li className="px-feat px-frame" key={t} data-fx="pop">
+                  <li className="px-feat px-frame" key={t} data-fx="rise">
                     <span className="px-feat__ico">
                       <PixelIcon name={i as "window"} size={28} />
                     </span>
@@ -196,32 +173,28 @@ export default function RamharnessPage() {
                 ))}
               </ul>
             </div>
-            <div className="px-perm px-frame px-frame--dark" data-fx="dissolve" aria-label="Permission modes, from safest to most open">
-              <p className="px-perm__title">--permission-mode</p>
+            <div className="px-perm px-frame px-frame--dark" data-fx="rise" aria-label="Permission modes, from safest to most open">
+              <p className="px-perm__title">You choose how much it may do</p>
               <div className="px-perm__lvl">
                 <PixelIcon name="scroll" size={26} />
                 <span>
-                  <b>read-only</b>looks, never touches
+                  <b>Read only</b>looks, never touches
                 </span>
               </div>
               <div className="px-perm__lvl is-on">
                 <PixelIcon name="pick" size={26} />
                 <span>
-                  <b>workspace-write</b>edits inside the project
+                  <b>Workspace</b>edits inside the project
                 </span>
               </div>
-              <div className="px-perm__lvl px-perm__lvl--danger">
+              <div className="px-perm__lvl ">
                 <PixelIcon name="bolt" size={26} />
                 <span>
-                  <b>danger-full-access</b>no sandbox, only when you mean it
+                  <b>Full access</b>no sandbox, only when you mean it
                 </span>
               </div>
               <div className="px-perm__net">
-                <span>Network</span>
-                <span className="px-switch" aria-hidden="true">
-                  <i />
-                </span>
-                <span>off · --allow-network</span>
+                Network for commands: off until you allow it
               </div>
             </div>
           </div>
@@ -230,9 +203,7 @@ export default function RamharnessPage() {
         {/* ---------------- providers ---------------- */}
         <section className="px-section" aria-labelledby="prov-h">
           <div className="px-wrap">
-            <div className="px-head-row">
-              <SectionHead
-                kicker="Any model"
+            <SectionHead
                 id="prov-h"
                 title="Local or cloud,"
                 accent="behind one interface."
@@ -242,11 +213,9 @@ export default function RamharnessPage() {
                   </>
                 }
               />
-              <Morph shape="route" tone="sea" />
-            </div>
             <div className="px-prov" data-stagger>
               {PROVIDERS.map((p) => (
-                <div className={`px-prov__row px-frame${p.local ? " px-frame--moss" : ""}`} key={p.id} data-fx="rise">
+                <div className="px-prov__row" key={p.id} data-fx="rise">
                   <span className="px-prov__id">{p.id}</span>
                   <span className={`px-tag${p.local ? " px-tag--moss" : ""}`}>{p.local ? "local" : "cloud"}</span>
                   <code className="px-prov__key">{p.key}</code>
@@ -262,15 +231,14 @@ export default function RamharnessPage() {
           <div className="px-wrap px-split">
             <div>
               <SectionHead
-                kicker="How it is built"
                 id="arch-h"
-                title="A seam kernel,"
+                title="One engine,"
                 accent="written in Rust."
-                lead="Each capability is a definition with providers and consumers, so any part can be swapped. The engine is a refactored fork of OpenAI's Codex CLI and keeps its Apache-2.0 license."
+                lead="Each capability is a definition with providers and consumers, so any part can be swapped. The engine began as a fork of OpenAI's Codex CLI and is now its own code, under the Apache-2.0 license."
               />
               <ul className="px-ticks px-ticks--lg" data-stagger>
-                <li data-fx="rise">833 tests, plus live runs against Gemini and NVIDIA NIM before a feature is marked done</li>
-                <li data-fx="rise">The Harness Lab benchmarks it against Codex and Claude Code</li>
+                <li data-fx="rise">Over 1,000 tests, plus live runs against Gemini and NVIDIA NIM before a feature is marked done</li>
+                <li data-fx="rise">Benchmarked against OpenCode and Claude Code, on the same model and tasks</li>
                 <li data-fx="rise">
                   <code>evolve</code> tunes the harness for each model and keeps only changes that score better
                 </li>
@@ -278,23 +246,62 @@ export default function RamharnessPage() {
             </div>
             <div className="px-stack" data-stagger aria-label="The layers of ramharness, from the clients down to the sandbox">
               {LAYERS.map((l) => (
-                <div className={`px-stack__l px-stack__l--${l.tone}`} key={l.name} data-fx="pop">
-                  <span className="px-stack__slab" aria-hidden="true" />
-                  <span className="px-stack__txt">
-                    <b>{l.name}</b>
-                    {l.body}
-                  </span>
+                <div className="px-stack__l" key={l.name}>
+                  <b>{l.name}</b>
+                  {l.body}
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ---------------- compare ---------------- */}
-        <section className="px-section" aria-labelledby="cmp-h">
+        {/* ---------------- measured ---------------- */}
+        <section className="px-section" id="measured" aria-labelledby="meas-h">
           <div className="px-wrap">
             <SectionHead
-              kicker="How it compares"
+              id="meas-h"
+              title="The same work,"
+              accent="with fewer tokens."
+              lead={
+                <>
+                  Every harness got the same model, settings and files. The bugs ran on Nemotron 3.5 Super, the everyday tasks on four models. It compares harnesses, so it does not show how Claude Code does with Claude, and one task more or less is luck.{" "}
+                  <a className="px-link" href={`${HARNESS_GITHUB}/blob/main/docs/benchmarks.md`}>
+                    All numbers, and where we do not lead
+                  </a>
+                </>
+              }
+            />
+            <div className="px-table-wrap px-frame" data-fx="rise">
+              <table className="px-table px-table--tight">
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <span className="px-sr">Measure</span>
+                    </th>
+                    <th scope="col" className="is-us">ramharness</th>
+                    <th scope="col">OpenCode 2.6.7</th>
+                    <th scope="col">Claude Code 2.1.358</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {MEASURED.map((r) => (
+                    <tr key={r.row}>
+                      <th scope="row">{r.row}</th>
+                      {r.cells.map((c, i) => (
+                        <td key={i} className={i === 0 ? "is-us" : ""}>{c}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------- compare ---------------- */}
+        <section className="px-section px-tint" aria-labelledby="cmp-h">
+          <div className="px-wrap">
+            <SectionHead
               id="cmp-h"
               title="Where ramharness"
               accent="stands."
@@ -308,7 +315,7 @@ export default function RamharnessPage() {
                 </>
               }
             />
-            <div className="px-table-wrap px-frame" data-fx="dissolve">
+            <div className="px-table-wrap px-frame" data-fx="rise">
               <table className="px-table">
                 <thead>
                   <tr>
@@ -328,7 +335,7 @@ export default function RamharnessPage() {
                       <th scope="row">{r.row}</th>
                       {r.cells.map((c, i) => (
                         <td key={i} className={i === 0 ? "is-us" : ""}>
-                          {c === "yes" ? <span className="px-yes">✓</span> : c}
+                          {c === "yes" ? <span className="px-yes">✓ Yes</span> : c}
                         </td>
                       ))}
                     </tr>
@@ -342,85 +349,10 @@ export default function RamharnessPage() {
         {/* ---------------- install ---------------- */}
         <section className="px-section px-dark" id="install" aria-labelledby="install-h">
           <div className="px-wrap">
-            <SectionHead tone="light" kicker="Install" id="install-h" title="Running in" accent="a minute." />
-            <div className="px-tabs" data-fx="rise">
-              <input type="radio" name="inst" id="inst-a" defaultChecked />
-              <input type="radio" name="inst" id="inst-b" />
-              <input type="radio" name="inst" id="inst-c" />
-              <div className="px-tabs__bar" role="presentation">
-                <label htmlFor="inst-a">Desktop + CLI</label>
-                <label htmlFor="inst-b">CLI only</label>
-                <label htmlFor="inst-c">From source</label>
-              </div>
-              <div className="px-tabs__panel px-frame px-frame--dark" data-tab="a">
-                <p>
-                  On Windows 10 or 11, download and run the installer. It installs for your user only into <code>%LOCALAPPDATA%\ramharness</code>, adds a Start menu entry and puts <code>ramharness</code> on your PATH. Then it sets up Node.js and trail. Uninstall from Settings → Apps.
-                </p>
-                <a className="px-btn px-btn--moss" href={HARNESS_SETUP}>
-                  ramharness-setup-x64.exe
-                </a>
-                <p className="px-small">
-                  Not code-signed yet: if SmartScreen asks, choose More info, then Run anyway. We are applying to the SignPath Foundation for free code signing: <a href={HARNESS_SIGNING}>code signing policy</a>. This does the same from PowerShell and checks the file for you:
-                </p>
-                <div className="px-code">
-                  <pre id="inst-win">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.ps1 --dir $env:TEMP --clobber
-powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\install.ps1" -App`}</pre>
-                  <button className="px-copy" type="button" data-copy="inst-win">
-                    Copy
-                  </button>
-                </div>
-                <p>
-                  On a Mac with macOS 13 or newer, open the installer for <a href={HARNESS_MAC_ARM}>Apple silicon</a> or <a href={HARNESS_MAC_INTEL}>Intel</a>. It brings the app and the command.
-                </p>
-                <p className="px-small">Apple has not checked it yet: open it once, then choose Open Anyway in System Settings, Privacy &amp; Security.</p>
-                <p>On Linux, install the package for your system. It brings the app, the command and the sandbox&apos;s Bubblewrap.</p>
-                <p className="px-small">
-                  Ubuntu and Debian: <a href={harnessLinux("x64", "deb")}>.deb for x64</a> or <a href={harnessLinux("arm64", "deb")}>arm64</a>. Fedora: <a href={harnessLinux("x64", "rpm")}>.rpm for x64</a> or <a href={harnessLinux("arm64", "rpm")}>arm64</a>. Others: AppImage for <a href={harnessLinux("x64", "AppImage")}>x64</a> or <a href={harnessLinux("arm64", "AppImage")}>arm64</a>, the app alone.
-                </p>
-                <p>Or from a terminal, on a Mac or Linux:</p>
-                <div className="px-code">
-                  <pre id="inst-mac">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh --app`}</pre>
-                  <button className="px-copy" type="button" data-copy="inst-mac">
-                    Copy
-                  </button>
-                </div>
-              </div>
-              <div className="px-tabs__panel px-frame px-frame--dark" data-tab="b">
-                <p>For servers and CI. The script checks the download&apos;s SHA-256 and puts ramharness on your PATH. On Windows:</p>
-                <div className="px-code">
-                  <pre id="inst-cli">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.ps1 --dir $env:TEMP --clobber
-powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\\install.ps1"`}</pre>
-                  <button className="px-copy" type="button" data-copy="inst-cli">
-                    Copy
-                  </button>
-                </div>
-                <p>On Linux and macOS, x64 and arm64:</p>
-                <div className="px-code">
-                  <pre id="inst-unix">{`gh release download --repo suyashkrishangarg/ramharness --pattern install.sh && bash install.sh`}</pre>
-                  <button className="px-copy" type="button" data-copy="inst-unix">
-                    Copy
-                  </button>
-                </div>
-                <p className="px-small">
-                  On Linux the sandbox needs Bubblewrap. Or unpack a zip or tarball from <a href={HARNESS_RELEASES}>the latest release</a> yourself.
-                </p>
-              </div>
-              <div className="px-tabs__panel px-frame px-frame--dark" data-tab="c">
-                <p>Needs Rust (the toolchain is pinned in the repo); on Windows, also the MSVC build tools. Works on Linux and macOS.</p>
-                <div className="px-code">
-                  <pre id="inst-src">{`git clone https://github.com/suyashkrishangarg/ramharness.git
-cd ramharness/engine
-cargo build --release -p ramharness-cli`}</pre>
-                  <button className="px-copy" type="button" data-copy="inst-src">
-                    Copy
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="px-split px-split--top" style={{ marginTop: 64 } as CSSProperties}>
+            <SectionHead id="install-h" title="Pick a model," accent="and start." lead="Install the app, then use it from its window or from any terminal." />
+            <div className="px-split px-split--top">
               <div data-fx="rise">
-                <h3 className="px-h3">Pick a model and start</h3>
+                <h3 className="px-sr">Pick a model and start</h3>
                 <div className="px-code">
                   <pre id="quick">{`# Local, with raminfer serving a model on 127.0.0.1:8080
 ramharness chat --provider raminfer
@@ -454,11 +386,14 @@ ramharness run "list the TODOs in src/" --provider nim --json`}</pre>
                 ))}
               </dl>
             </div>
-            <p className="px-row px-row--center">
+            <div className="px-row">
+              <Link className="px-btn px-btn--light" href="/download">
+                All downloads
+              </Link>
               <a className="px-btn px-btn--light" href={HARNESS_GUIDE}>
                 Read the user guide
               </a>
-            </p>
+            </div>
           </div>
         </section>
       </main>

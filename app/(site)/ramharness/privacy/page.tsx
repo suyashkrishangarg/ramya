@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EMAIL, HARNESS_GITHUB } from "@/components/site/chrome";
-import { PageHero, PixelNav, PixelFooter } from "@/components/pixel/chrome";
+import { PageTop, PixelNav, PixelFooter } from "@/components/pixel/chrome";
 
 export const metadata: Metadata = {
   title: "ramharness privacy",
@@ -37,13 +37,8 @@ export default function PrivacyPage() {
     <>
       <PixelNav current="ramharness" />
       <main id="main">
-        <PageHero
-          kicker="ramharness"
-          title="Your work"
-          accent="stays yours."
-          lead="What ramharness keeps, what it sends and to whom, in plain words."
-        />
-        <section className="px-section px-tint" aria-label="Privacy">
+        <PageTop title="Privacy" lead="What ramharness keeps, what it sends and to whom, in plain words." />
+        <section className="px-section" aria-label="Privacy">
           <div className="px-wrap px-prose">
             {PARTS.map((p) => (
               <div className="px-open" key={p.title}>

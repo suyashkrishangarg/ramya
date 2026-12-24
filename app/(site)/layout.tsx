@@ -1,21 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Pixelify_Sans, Silkscreen, Space_Grotesk, VT323 } from "next/font/google";
+import { Inter, Pixelify_Sans } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { PixelFX } from "@/components/pixel/fx";
-import { DISSOLVE_CSS } from "@/components/pixel/textures";
 import "./pixel.css";
 
 /*
-  the public site (/, /raminfer, /ramharness, /about, /contact): a summer afternoon in pixels. Bone
-  paper, ink, moss green and sea blue, with dark game-screen bands for contrast. The worlds and the
-  leaf layer are canvases (components/pixel/world.ts); every moving part is driven by one effects
-  engine (components/pixel/fx.tsx); the dither masks come from components/pixel/textures.ts.
+  the public site: plain, exact pages on bone paper, with the pixel afternoon at the top and the
+  evening at the end. The scenes and the leaves are canvases (components/pixel/world.ts); every
+  moving part is driven by one effects engine (components/pixel/fx.tsx).
 */
 
 const display = Pixelify_Sans({ subsets: ["latin"], variable: "--f-display", display: "swap" });
-const label = Silkscreen({ subsets: ["latin"], weight: ["400", "700"], variable: "--f-label", display: "swap" });
-const text = Space_Grotesk({ subsets: ["latin"], variable: "--f-text", display: "swap" });
-const term = VT323({ subsets: ["latin"], weight: "400", variable: "--f-term", display: "swap" });
+const text = Inter({ subsets: ["latin"], variable: "--f-text", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ramyaai.tech";
 
@@ -108,17 +104,16 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     name: "ramharness",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Windows 10, Windows 11, Linux, macOS",
-    softwareVersion: "0.4.15",
+    softwareVersion: "0.5.0",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     downloadUrl: "https://github.com/suyashkrishangarg/ramharness/releases/latest",
   };
 
   return (
-    <html lang="en" className={`${display.variable} ${label.variable} ${text.variable} ${term.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
         {/* hide what animates in only when scripts run, before the first paint */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <style dangerouslySetInnerHTML={{ __html: DISSOLVE_CSS }} />
       </head>
       <body>
         <JsonLd data={[organization, app, harness]} />
