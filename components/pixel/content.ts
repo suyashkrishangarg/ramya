@@ -2,7 +2,7 @@
   the words and figures of the public site. Every number comes from the raminfer README (measured
   back to back on an i5-13420H laptop: 4 performance + 4 efficiency cores, 16 GiB of DDR5-4800, an
   NVMe SSD and no graphics card beyond the built-in Intel UHD) or from the ramharness README and its
-  v0.3.0 to v0.6.2 releases. Change a figure only together with its source.
+  v0.3.0 to v0.6.3 releases. Change a figure only together with its source.
 */
 import type { IconName } from "./pixel-icon";
 
@@ -128,6 +128,7 @@ export const FAQ: [string, string][] = [
 export type Release = { date: string; product: "raminfer" | "ramharness"; version: string; tag: string; body: string };
 /** what shipped, newest first; dates are those of the GitHub releases */
 export const SHIPPED: Release[] = [
+  { date: "2026-12-25", product: "ramharness", version: "v0.6.3", tag: "v0.6.3", body: "A full answer is no longer replaced by a shorter one, a wrong key is found before it is saved, and an error comes with a button to try again or continue." },
   { date: "2026-12-25", product: "ramharness", version: "v0.6.2", tag: "v0.6.2", body: "A server the agent starts stays up, and the app shows it with a Stop button. Long chats keep track of the files they changed." },
   { date: "2026-12-25", product: "ramharness", version: "v0.6.1", tag: "v0.6.1", body: "Programs from winget and Python from uv work in the sandbox, a very long task ends with an answer, and the app asks before a command goes online." },
   { date: "2026-12-25", product: "ramharness", version: "v0.6.0", tag: "v0.6.0", body: "Reports whose figures and claims are checked before you read them, more bugs solved, and web pages the agent looks at itself." },
