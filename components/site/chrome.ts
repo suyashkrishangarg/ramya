@@ -19,7 +19,7 @@ export const HARNESS_MAC_INTEL = `${HARNESS_GITHUB}/releases/latest/download/ram
 export const harnessLinux = (arch: "x64" | "arm64", kind: string) => `${HARNESS_GITHUB}/releases/latest/download/ramharness-linux-${arch}.${kind}`;
 export const HARNESS_GUIDE = `${HARNESS_GITHUB}/blob/main/docs/guide.md`;
 export const HARNESS_SIGNING = `${HARNESS_GITHUB}/blob/main/docs/code-signing-policy.md`;
-export const HARNESS_VERSION = "v0.6.0";
+export const HARNESS_VERSION = "v0.6.1";
 export const HARNESS_NOTES = `${HARNESS_GITHUB}/releases/tag/${HARNESS_VERSION}`;
 export const RAMINFER_VERSION = "v0.1.1";
 

@@ -264,7 +264,7 @@ export default function RamharnessPage() {
               accent="with fewer tokens."
               lead={
                 <>
-                  Every harness got the same model, settings and files. The bugs and the texts ran on Nemotron 3.5 Super, the everyday tasks on four models. It compares harnesses, so it does not show how Claude Code does with Claude, and one task more or less is luck.{" "}
+                  Every harness got the same model, settings and files. The bugs (20 of them, three runs each, with v0.6.1) and the texts ran on Nemotron 3.5 Super, the everyday tasks on four models; texts and everyday tasks with v0.6.0. One run of Claude Code took 28.1 M of its 76.2 M tokens. It compares harnesses, so it does not show how Claude Code does with Claude, and one task more or less is luck.{" "}
                   <a className="px-link" href={`${HARNESS_GITHUB}/blob/main/docs/benchmarks.md`}>
                     All numbers, and where we do not lead
                   </a>

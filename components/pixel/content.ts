@@ -2,7 +2,7 @@
   the words and figures of the public site. Every number comes from the raminfer README (measured
   back to back on an i5-13420H laptop: 4 performance + 4 efficiency cores, 16 GiB of DDR5-4800, an
   NVMe SSD and no graphics card beyond the built-in Intel UHD) or from the ramharness README and its
-  v0.3.0 to v0.6.0 releases. Change a figure only together with its source.
+  v0.3.0 to v0.6.1 releases. Change a figure only together with its source.
 */
 import type { IconName } from "./pixel-icon";
 
@@ -67,9 +67,9 @@ export const HARNESS_FEATURES: { icon: IconName; title: string; body: string }[]
 
 /** The same model and tasks for all three; from docs/benchmarks.md in the ramharness repo, 25 December 2026. */
 export const MEASURED: { row: string; cells: string[] }[] = [
-  { row: "Real bugs solved, of 16", cells: ["15", "12", "12"] },
-  { row: "Tokens for those bugs", cells: ["14.6 M", "18.6 M", "25.5 M"] },
-  { row: "Time for those bugs", cells: ["2 h 12 min", "3 h 15 min", "2 h 30 min"] },
+  { row: "Real bugs solved, of 60 runs", cells: ["54", "55", "54"] },
+  { row: "Tokens for those bugs", cells: ["23.7 M", "39.0 M", "76.2 M"] },
+  { row: "Time for those bugs", cells: ["2 h 37 min", "2 h 56 min", "3 h 45 min"] },
   { row: "Written texts, score of 10 by a blind judge", cells: ["8.4", "7.0", "6.6"] },
   { row: "Everyday tasks done right, of 56", cells: ["46", "47", "42"] },
   { row: "Tokens for those tasks", cells: ["1.8 M", "4.1 M", "6.9 M"] },
@@ -128,6 +128,7 @@ export const FAQ: [string, string][] = [
 export type Release = { date: string; product: "raminfer" | "ramharness"; version: string; tag: string; body: string };
 /** what shipped, newest first; dates are those of the GitHub releases */
 export const SHIPPED: Release[] = [
+  { date: "2026-12-25", product: "ramharness", version: "v0.6.1", tag: "v0.6.1", body: "Programs from winget and Python from uv work in the sandbox, a very long task ends with an answer, and the app asks before a command goes online." },
   { date: "2026-12-25", product: "ramharness", version: "v0.6.0", tag: "v0.6.0", body: "Reports whose figures and claims are checked before you read them, more bugs solved, and web pages the agent looks at itself." },
   { date: "2026-12-25", product: "ramharness", version: "v0.5.0", tag: "v0.5.0", body: "Word files can be changed and keep their look, long web pages can be searched, and everyday work takes fewer steps." },
   { date: "2026-12-24", product: "ramharness", version: "v0.4.15", tag: "v0.4.15", body: "The agent finishes a reply that was cut off, lets slow commands go on in the background, and searches the web without asking." },
