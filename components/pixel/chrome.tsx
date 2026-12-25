@@ -38,7 +38,7 @@ export function PixelNav({ current, leaves }: { current?: Page; leaves?: boolean
         </a>
         <Link className="px-announce" href="/changelog">
           <span className="px-announce__tag">New</span>
-          <span>ramharness {HARNESS_VERSION} edits Word files and keeps their look</span>
+          <span>ramharness {HARNESS_VERSION} checks the figures in what it writes</span>
         </Link>
         <div className="px-nav__wrap">
           <nav className="px-nav__bar" aria-label="Main">
