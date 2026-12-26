@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 const SHOTS = {
   work: {
     src: "/shots/app-work.webp",
-    alt: "The ramharness desktop app after a real session: a request to fix a header parser, the steps it took, the answer with the tests passing, and the change to headers.py beside it",
+    alt: "The ramharness desktop app after a real session: a request to fix a header parser, one line for the steps it took, the answer with the tests passing, and the change to headers.py beside it",
   },
   ask: {
     src: "/shots/app-ask.webp",
@@ -13,7 +13,7 @@ const SHOTS = {
   },
   models: {
     src: "/shots/app-models.webp",
-    alt: "A new chat with the model menu open: the model in use, a list of more models, the effort and the model settings",
+    alt: "A new chat with the model panel open: a search box, your models, all models by maker, and the effort at the foot",
   },
   plugins: {
     src: "/shots/app-plugins.webp",
@@ -45,7 +45,7 @@ const STOPS: { shot: keyof typeof SHOTS; title: string; body: string; points: Re
   {
     shot: "models",
     title: "The right model, thinking as hard as you want.",
-    body: "Pick a model and set its effort, from off to max, without leaving the chat. Each model keeps its own settings.",
+    body: "Every model is listed once, whichever providers offer it. Pick one and set its effort, from off to max, without leaving the chat.",
     points: ["NVIDIA, Gemini, OpenAI, OpenRouter, raminfer and Ollama", "Your ChatGPT Plus or Pro plan, with no key", "Add your own OpenAI-compatible server", "Keys stay in your system's own key store"],
   },
   {

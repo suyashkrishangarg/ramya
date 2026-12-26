@@ -98,8 +98,21 @@ view. Product pictures are real screenshots of real runs, never invented UI.
 **Desktop app (Tauri).** All colour, type and shape come from `desktop/src/styles/tokens.css`; the
 other files there are one per area (`base`, `shell`, `chat`, `composer`, `pages`). Don't hard-code
 colours or radii in components. The one exception is OpenAI's sign-in button, which may only be black
-or white. Pixel type is for the brand word only. The message box holds everything that belongs to a message:
-folder, mode, model. A new chat shows `<Scene />` at its foot. One moss primary action per view.
+or white. Pixel type is for the brand word only. The message box holds what belongs to a message: what the agent may do, and the
+model. The folder is named in the headline of a new chat ("What should we work on in shop?") and is changed there.
+A new chat shows `<Scene />` at its foot. One moss primary action per view.
+
+**One model, one row.** The model panel lists a model once, however many providers offer it; the provider is a
+detail on the right that can be changed. Your models come first, then makers. Search is on top, effort at the foot.
+
+**Work is one line.** While the agent works, one line says what it does now, in the words of its own steps and
+thoughts, never a made-up phrase. A click opens everything under it, another closes it, and that choice holds.
+
+**Keep the app calm.** The sidebar holds new chat, search, the chats and four places at its foot; nothing else.
+A control used in every chat is on screen; one used now and then is in a menu; a setting few people change is
+folded under "More settings". Show a thing once. After a turn that changed files, one line says what
+changed, with Undo and See changes. Without a model, the start page shows how to connect one in place of the
+message box.
 
 **VS Code extension.** The webview follows the user's VS Code theme (`--vscode-*` variables) for
 surfaces and text, and adds only `--rh-accent` (moss) and `--rh-soft`: the user-message marker, the

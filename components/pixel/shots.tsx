@@ -10,7 +10,7 @@ export const HARNESS_SHOTS: Shot[] = [
     key: "desktop",
     label: "Desktop",
     src: "/shots/app-work.webp",
-    alt: "The ramharness desktop app after a real session: the request, the steps it took (read 2 files, edited 1, ran the tests), the answer, and the change to headers.py in the side panel",
+    alt: "The ramharness desktop app after a real session: the request, the steps it took in one line (read 1 file, edited 1, ran the tests), the answer, and the change to headers.py in the side panel",
     w: 1800,
     h: 1125,
   },
