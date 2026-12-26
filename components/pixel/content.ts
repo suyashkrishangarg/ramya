@@ -2,7 +2,7 @@
   the words and figures of the public site. Every number comes from the raminfer README (measured
   back to back on an i5-13420H laptop: 4 performance + 4 efficiency cores, 16 GiB of DDR5-4800, an
   NVMe SSD and no graphics card beyond the built-in Intel UHD) or from the ramharness README and its
-  v0.3.0 to v0.6.3 releases. Change a figure only together with its source.
+  v0.3.0 to v0.7.0 releases. Change a figure only together with its source.
 */
 import type { IconName } from "./pixel-icon";
 
@@ -61,12 +61,14 @@ export const HARNESS_FEATURES: { icon: IconName; title: string; body: string }[]
   { icon: "people", title: "The full agent tool kit", body: "Subagents and agent teams, plan mode, git worktrees, background commands, scheduled prompts, web search, computer use." },
   { icon: "chip", title: "Context that lasts", body: "A cache-stable prompt, plus four ways to free context: the agent's own notes, automatic clearing, long outputs kept in files, and compaction." },
   { icon: "term", title: "Steer while it works", body: "Type during a turn and the agent reads it at its next step. Esc interrupts. Shift+Tab plans first." },
-  { icon: "bolt", title: "Built to be measured", body: "It runs the same tasks on the same model as OpenCode and Claude Code, and evolve tunes it for each model, keeping only changes that score better." },
+  { icon: "window", title: "A browser of its own", body: "It opens live sites, compares prices, fills in forms and prepares an order. Your yes places it, and passwords stay with you." },
   { icon: "plug", title: "Embeddable", body: "A JSON-RPC server over stdio, pipes, TCP, HTTP+SSE or WebSocket, with Python and TypeScript SDKs." },
 ];
 
-/** The same model and tasks for all three; from docs/benchmarks.md in the ramharness repo, 25 December 2026. */
+/** The same model and tasks for all three; from docs/benchmarks.md in the ramharness repo, 26 December 2026. */
 export const MEASURED: { row: string; cells: string[] }[] = [
+  { row: "Harder bugs solved, of 26", cells: ["15", "12", "11"] },
+  { row: "Tokens for the harder bugs", cells: ["41.6 M", "78.8 M", "73.0 M"] },
   { row: "Real bugs solved, of 60 runs", cells: ["54", "55", "54"] },
   { row: "Tokens for those bugs", cells: ["23.7 M", "39.0 M", "76.2 M"] },
   { row: "Time for those bugs", cells: ["2 h 37 min", "2 h 56 min", "3 h 45 min"] },
@@ -128,6 +130,7 @@ export const FAQ: [string, string][] = [
 export type Release = { date: string; product: "raminfer" | "ramharness"; version: string; tag: string; body: string };
 /** what shipped, newest first; dates are those of the GitHub releases */
 export const SHIPPED: Release[] = [
+  { date: "2026-12-26", product: "ramharness", version: "v0.7.0", tag: "v0.7.0", body: "A browser of its own: it shops, compares prices and fills in forms, and orders only after your yes. /goal works on until its checks pass. Less asking in chats without a folder." },
   { date: "2026-12-25", product: "ramharness", version: "v0.6.3", tag: "v0.6.3", body: "A full answer is no longer replaced by a shorter one, a wrong key is found before it is saved, and an error comes with a button to try again or continue." },
   { date: "2026-12-25", product: "ramharness", version: "v0.6.2", tag: "v0.6.2", body: "A server the agent starts stays up, and the app shows it with a Stop button. Long chats keep track of the files they changed." },
   { date: "2026-12-25", product: "ramharness", version: "v0.6.1", tag: "v0.6.1", body: "Programs from winget and Python from uv work in the sandbox, a very long task ends with an answer, and the app asks before a command goes online." },
