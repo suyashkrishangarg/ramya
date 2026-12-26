@@ -2,7 +2,7 @@
   the words and figures of the public site. Every number comes from the raminfer README (measured
   back to back on an i5-13420H laptop: 4 performance + 4 efficiency cores, 16 GiB of DDR5-4800, an
   NVMe SSD and no graphics card beyond the built-in Intel UHD) or from the ramharness README and its
-  v0.3.0 to v0.8.0 releases. Change a figure only together with its source.
+  v0.3.0 to v0.9.0 releases. Change a figure only together with its source.
 */
 import type { IconName } from "./pixel-icon";
 
@@ -130,6 +130,7 @@ export const FAQ: [string, string][] = [
 export type Release = { date: string; product: "raminfer" | "ramharness"; version: string; tag: string; body: string };
 /** what shipped, newest first; dates are those of the GitHub releases */
 export const SHIPPED: Release[] = [
+  { date: "2026-12-26", product: "ramharness", version: "v0.9.0", tag: "v0.9.0", body: "Jobs run until the work is done, not until 200 steps. Undo works without git, a file lost to a command can be put back, and it finds out by itself whether a model sees pictures." },
   { date: "2026-12-26", product: "ramharness", version: "v0.8.0", tag: "v0.8.0", body: "Long jobs use fewer tokens: files it rewrote and old thinking are cleared along with old output. A site you name opens without a question; orders and payments still ask." },
   { date: "2026-12-26", product: "ramharness", version: "v0.7.0", tag: "v0.7.0", body: "A browser of its own: it shops, compares prices and fills in forms, and orders only after your yes. /goal works on until its checks pass. Less asking in chats without a folder." },
   { date: "2026-12-25", product: "ramharness", version: "v0.6.3", tag: "v0.6.3", body: "A full answer is no longer replaced by a shorter one, a wrong key is found before it is saved, and an error comes with a button to try again or continue." },
